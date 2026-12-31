@@ -7,7 +7,7 @@ export function Faq() {
   return (
     <section className="section faq" id="duvidas" aria-labelledby="faq-titulo">
       <div className="container faq-layout">
-        <div className="faq-intro">
+        <div className="faq-intro" data-rv>
           <p className="eyebrow">Dúvidas</p>
           <h2 id="faq-titulo">Dúvidas frequentes</h2>
           <p className="section-lede">Respostas curtas para as perguntas mais comuns. Cada caso é analisado na conversa.</p>
@@ -16,7 +16,7 @@ export function Faq() {
           </a>
         </div>
 
-        <div className="faq-list">
+        <div className="faq-list" data-rv>
           {faqItems.map((item, i) => {
             const isOpen = openIndex === i;
             return (
@@ -31,9 +31,7 @@ export function Faq() {
                     onClick={() => setOpenIndex(isOpen ? null : i)}
                   >
                     <span>{item.pergunta}</span>
-                    <span className="faq-icon" aria-hidden="true">
-                      {isOpen ? '−' : '+'}
-                    </span>
+                    <span className="faq-icon" aria-hidden="true" />
                   </button>
                 </h3>
                 <div
@@ -41,9 +39,11 @@ export function Faq() {
                   role="region"
                   aria-labelledby={`faq-btn-${i}`}
                   className="faq-answer"
-                  hidden={!isOpen}
+                  inert={!isOpen}
                 >
-                  <p>{item.resposta}</p>
+                  <div>
+                    <p>{item.resposta}</p>
+                  </div>
                 </div>
               </div>
             );

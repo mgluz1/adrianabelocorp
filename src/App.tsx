@@ -8,8 +8,9 @@ import { Procedures } from './components/Procedures';
 import { Testimonials } from './components/Testimonials';
 import { About } from './components/About';
 import { Faq } from './components/Faq';
-import { Closing } from './components/Closing';
+import { Closing, Footer } from './components/Closing';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { useReveals } from './hooks/useReveals';
 import { Simulador } from './simulador/Simulador';
 
 // A aba vem do endereço: #simulacao abre o simulador; qualquer outro, o site.
@@ -23,6 +24,8 @@ export default function App() {
     window.addEventListener('hashchange', aoMudar);
     return () => window.removeEventListener('hashchange', aoMudar);
   }, []);
+
+  useReveals(aba);
 
   // Ao trocar de aba, a seção pedida só existe depois de renderizar.
   useEffect(() => {
@@ -54,6 +57,7 @@ export default function App() {
             <Faq />
             <Closing />
           </main>
+          <Footer />
           <FloatingWhatsApp />
         </>
       )}

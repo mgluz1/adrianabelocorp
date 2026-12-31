@@ -4,6 +4,11 @@
 export const WHATSAPP_URL = 'https://wa.me/556281224726';
 export const INSTAGRAM_URL = 'https://www.instagram.com/adrianalhuz/';
 
+export const heroTitulo = [
+  { texto: 'Sua cirurgia plástica no boleto,', destaque: false },
+  { texto: 'no seu tempo.', destaque: true },
+];
+
 export const navItems = [
   { href: '#como-funciona', label: 'Como funciona' },
   { href: '#depoimentos', label: 'Depoimentos' },

@@ -1,21 +1,18 @@
 import { passos, WHATSAPP_URL } from '../content';
-import { useInView } from '../hooks/useInView';
 import { WhatsAppIcon } from './icons';
 
 // O "fio de planejamento": uma linha que se desenha uma vez e conecta as etapas.
 export function Process() {
-  const { ref, inView } = useInView<HTMLDivElement>();
-
   return (
     <section className="section process" id="como-funciona">
       <div className="container">
-        <header className="section-head">
+        <header className="section-head" data-rv>
           <p className="eyebrow">Passo a passo</p>
           <h2>Como funciona o Plano Programado?</h2>
           <p className="section-lede">Um percurso em quatro etapas, com as condições explicadas em cada uma.</p>
         </header>
 
-        <div className={`steps reveal${inView ? ' is-visible' : ''}`} ref={ref}>
+        <div className="steps" data-rv>
           <span className="fio" aria-hidden="true" />
           {passos.map((p, i) => (
             <div className="step" key={p.titulo}>
