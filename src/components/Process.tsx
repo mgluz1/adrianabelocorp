@@ -38,6 +38,9 @@ export function Process() {
             <WhatsAppIcon className="btn-icon" />
             Conversar sobre as etapas
           </a>
+          <a href="#simulacao" className="btn btn-ghost">
+            Simular as parcelas
+          </a>
         </div>
       </div>
     </section>

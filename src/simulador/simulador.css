@@ -1,0 +1,383 @@
+/* Aba Simulação: cartão escuro nas cores da landing (--dark, --dark-deep).
+   O único destaque é a barra, com o degradê do letreiro "Belocorp" da logo. */
+
+.sim-fundo {
+  min-height: 70vh;
+  padding: clamp(12px, 3vw, 48px) clamp(10px, 3vw, 32px) 64px;
+  background: var(--dark-deep);
+}
+
+.sim-cartao {
+  --claro: #fff;
+  --suave: #d9c8d0;
+  --fio: rgba(255, 255, 255, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 44px);
+  border-radius: 24px;
+  background: var(--dark);
+  color: var(--claro);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-cartao :focus-visible,
+.sim-opcao:has(:focus-visible) {
+  outline: 3px solid var(--focus-on-dark);
+  outline-offset: 2px;
+}
+
+.sim-cartao h1 {
+  margin-bottom: 28px;
+  color: var(--claro);
+  font-size: clamp(1.75rem, 3.4vw, 2.375rem);
+  line-height: 1.12;
+}
+
+.sim-rotulo,
+.sim-prazos legend {
+  color: var(--suave);
+  font-size: 0.9375rem;
+}
+
+/* ─── Valor ─── */
+.sim-valor-linha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sim-valor {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--fio);
+  border-radius: 0;
+  background: transparent;
+  color: var(--claro);
+  font: 600 clamp(1.25rem, 6.6vw, 2.5rem)/1.3 var(--font-body);
+  letter-spacing: -0.02em;
+}
+
+.sim-valor:hover {
+  border-bottom-color: var(--suave);
+}
+
+.sim-valor::placeholder {
+  color: var(--suave);
+  opacity: 0.6;
+}
+
+.sim-passo {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--claro);
+  font: 400 1.5rem/1 var(--font-body);
+  cursor: pointer;
+}
+
+.sim-passo:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sim-passo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ─── Barra ─── */
+.sim-barra {
+  /* centro do botão: o curso útil desconta a largura dele (28px) */
+  --trilha:
+    linear-gradient(90deg, #5f83dc, #b684cf 55%, #ea4b87) 0 0 / calc(14px + (100% - 28px) * var(--p) / 100) 100% no-repeat,
+    rgba(255, 255, 255, 0.18);
+
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 12px 0 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.sim-barra::-webkit-slider-runnable-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--trilha);
+}
+
+.sim-barra::-moz-range-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--trilha);
+}
+
+.sim-barra::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sim-barra::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.sim-escala {
+  display: flex;
+  justify-content: space-between;
+  color: var(--suave);
+  font-size: 0.8125rem;
+}
+
+/* ─── Prazos ─── */
+.sim-prazos {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sim-prazos legend {
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.sim-colunas,
+.sim-opcao {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr 1.15fr;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.sim-colunas {
+  padding-bottom: 6px;
+  color: var(--suave);
+  font-size: 0.8125rem;
+}
+
+.sim-colunas > :nth-child(n + 2),
+.sim-opcao > :nth-child(n + 3) {
+  text-align: right;
+}
+
+.sim-opcao {
+  position: relative;
+  min-height: 44px;
+  border-top: 1px solid var(--fio);
+  cursor: pointer;
+}
+
+.sim-opcao > span {
+  font-size: 0.9375rem;
+}
+
+.sim-opcao > strong {
+  font-weight: 600;
+}
+
+.sim-opcao > span:last-child {
+  color: var(--suave);
+}
+
+.sim-opcao:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sim-opcao:has(:checked) {
+  border-color: transparent;
+  border-radius: 10px;
+  background: var(--rose);
+  color: var(--text);
+}
+
+.sim-opcao:has(:checked) + .sim-opcao {
+  border-color: transparent;
+}
+
+.sim-opcao:has(:checked) > span:last-child {
+  color: #5d4d56;
+}
+
+/* ─── Resumo: no celular acompanha a rolagem ─── */
+.sim-resumo {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 calc(-1 * clamp(20px, 4vw, 44px));
+  padding: 12px clamp(20px, 4vw, 44px);
+  border-block: 1px solid var(--fio);
+  background: var(--dark);
+}
+
+.sim-resumo p {
+  line-height: 1.2;
+}
+
+.sim-resumo-prazo {
+  display: block;
+  color: var(--suave);
+  font-size: 0.875rem;
+}
+
+.sim-resumo strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sim-botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--claro);
+  font: 600 0.9375rem/1.2 var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sim-botao:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.sim-botao-cheio {
+  border-color: #fff;
+  background: #fff;
+  color: var(--brand);
+}
+
+.sim-botao-cheio:hover {
+  background: var(--rose);
+}
+
+.sim-botao svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.sim-rodape .sim-botao {
+  width: 100%;
+}
+
+.sim-nota {
+  margin-top: 14px;
+  color: var(--suave);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.sim-aviso:not(:empty) {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+/* O nome do botão cabe em uma linha ao lado da parcela */
+@media (max-width: 479px) {
+  .sim-resumo .sim-botao {
+    padding: 0 16px;
+    font-size: 0.875rem;
+  }
+
+  .sim-resumo .sim-botao svg {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .sim-colunas,
+  .sim-opcao {
+    grid-template-columns: 2.5rem 1fr 1.1fr;
+    padding-inline: 6px;
+  }
+
+  .sim-opcao > span,
+  .sim-opcao > strong {
+    font-size: 0.8125rem;
+  }
+
+  .sim-resumo {
+    gap: 8px;
+  }
+
+  .sim-resumo strong {
+    font-size: 1rem;
+  }
+
+  .sim-resumo .sim-botao {
+    padding: 0 12px;
+    font-size: 0.8125rem;
+  }
+}
+
+/* ─── Computador: ajuste e resultado à esquerda, prazos à direita ─── */
+@media (min-width: 900px) {
+  .sim-cartao {
+    display: grid;
+    grid-template: "ajuste prazos" auto "resumo prazos" auto "rodape prazos" 1fr / 1fr 1fr;
+    gap: 24px 64px;
+  }
+
+  .sim-valor {
+    font-size: clamp(2rem, 3.6vw, 2.5rem);
+  }
+
+  .sim-ajuste { grid-area: ajuste; }
+  .sim-prazos { grid-area: prazos; }
+  .sim-rodape { grid-area: rodape; }
+
+  .sim-resumo {
+    grid-area: resumo;
+    position: static;
+    display: grid;
+    justify-content: stretch;
+    gap: 18px;
+    margin: 0;
+    padding: 24px 0 0;
+    border-bottom: 0;
+  }
+
+  .sim-resumo-prazo {
+    font-size: 1rem;
+  }
+
+  .sim-resumo strong {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .sim-resumo .sim-botao {
+    width: 100%;
+  }
+}

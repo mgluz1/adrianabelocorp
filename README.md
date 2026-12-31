@@ -18,3 +18,11 @@ View your app in AI Studio: https://ai.studio/apps/11616011-a4c6-48a4-9e7c-2116e
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Simulador de planos
+
+Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`), aberta a qualquer visitante: escolhe-se o valor do plano (R$ 2 mil a R$ 100 mil, na barra ou digitando), vê-se a parcela e o total de 12x a 120x, escolhe-se um prazo e abre-se a conversa com a Adriana já preenchida, ou copia-se a simulação.
+
+- As taxas totais ficam em `src/simulador/calc.ts`. Foram inferidas das simulações de R$ 20 mil e R$ 25 mil e **precisam ser confirmadas com a tabela oficial**.
+- O total exibido não inclui a entrada.
+- Testes do cálculo e do texto copiado: `npm test` (Node 22.18 ou mais novo).
