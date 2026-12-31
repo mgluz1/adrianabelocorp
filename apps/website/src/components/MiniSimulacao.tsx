@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { entradaReferencia, formatarReais, simular } from '../simulador/calc';
+import { entradaReferencia, formatarReais, simular } from '@adriana/simulator';
 
 const VALOR = 20_000;
 const PRAZOS = [36, 60, 120];

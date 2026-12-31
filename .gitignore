@@ -11,3 +11,4 @@ coverage/
 
 # Estado local da Netlify
 .netlify/
+.neon

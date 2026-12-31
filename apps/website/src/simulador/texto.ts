@@ -1,5 +1,5 @@
 import { WHATSAPP_URL } from '../content.ts';
-import { entradaReferencia, formatarReais, type Opcao } from './calc.ts';
+import { entradaReferencia, formatarReais, type Opcao } from '@adriana/simulator';
 
 /** Texto levado pelo botão "Copiar simulação". */
 export function textoSimulacao(valor: number, opcoes: Opcao[]): string {

@@ -1,0 +1,34 @@
+/* ─── Tokens ───
+   Marfim + rosé + ameixa. Cores de função, não de decoração. */
+:root {
+  color-scheme: light;
+
+  --bg: #FBF7F5;
+  --surface: #FFFFFF;
+  --rose: #F0E0E5;
+  --brand: #7B2D50;
+  --brand-hover: #A84C6B;
+  --on-brand: #FFFFFF;
+  --text: #30232B;
+  --muted: #70616A;
+  --dark: #3E2232;
+  --dark-deep: #2E1A25;
+  --line: #D8C4CD;
+  --star: #B7791F;
+
+  --whatsapp: #1B7A48;
+  --whatsapp-hover: #155F39;
+
+  --focus: #7B2D50;
+  --focus-on-dark: #F3C6D4;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius-card: 20px;
+  --radius-button: 12px;
+  --container: 1160px;
+  --gutter: 20px;
+  --section-y: clamp(56px, 8vw, 96px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

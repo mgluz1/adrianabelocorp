@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { entradaReferencia, parseValor, simular } from './calc.ts';
+import { entradaReferencia, parseValor, simular } from './index.ts';
 
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
 

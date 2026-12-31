@@ -1,20 +1,29 @@
 {
-  "name": "landing-page-adriana",
+  "name": "adrianabelocorp",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "npm run dev -w @adriana/website",
+    "dev:crm": "npm run dev -w @adriana/crm",
+    "dev:api": "npm run dev -w @adriana/api",
+    "build": "npm run build -w @adriana/website && npm run build -w @adriana/crm",
     "lint": "tsc --noEmit",
-    "test": "node --test src/simulador/*.test.ts"
+    "test": "node --test \"packages/*/src/*.test.ts\" \"apps/website/src/**/*.test.ts\" \"apps/api/test/*.test.ts\"",
+    "db:migrate": "npm run migrate -w @adriana/database"
   },
   "dependencies": {
+    "@neon/config": "^1.20.2",
+    "@neon/env": "^2.2.3",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
     "vite": "^6.2.0"
   },
   "devDependencies": {

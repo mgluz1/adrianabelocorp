@@ -1,0 +1,21 @@
+{
+  "name": "@adriana/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/dev.ts"
+  },
+  "dependencies": {
+    "@adriana/auth": "*",
+    "@adriana/database": "*",
+    "@adriana/simulator": "*",
+    "@adriana/types": "*",
+    "hono": "^5.0.7"
+  },
+  "devDependencies": {
+    "@hono/node-server": "^2.2.0",
+    "@types/pg": "^8.15.0",
+    "pg": "^8.23.1"
+  }
+}

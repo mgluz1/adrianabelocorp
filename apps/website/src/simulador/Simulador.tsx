@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { WhatsAppIcon } from '../components/icons';
-import { entradaReferencia, formatarReais, parseValor, simular } from './calc.ts';
+import { entradaReferencia, formatarReais, parseValor, simular } from '@adriana/simulator';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
 const MINIMO = 2_000;

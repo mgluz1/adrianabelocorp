@@ -1,0 +1,17 @@
+{
+  "name": "@adriana/crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3001 --host=0.0.0.0",
+    "build": "vite build --outDir ../../dist/crm --emptyOutDir"
+  },
+  "dependencies": {
+    "@adriana/simulator": "*",
+    "@adriana/types": "*",
+    "@adriana/ui": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

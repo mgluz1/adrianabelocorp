@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { simular } from './calc.ts';
+import { simular } from '@adriana/simulator';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
 test('copia a simulação com a parcela de cada prazo, em centavos, sem o total', () => {
