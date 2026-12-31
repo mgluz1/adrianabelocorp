@@ -1,111 +1,150 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import { WhatsAppIcon } from '../components/icons';
 import { formatarReais, parseValor, simular } from './calc.ts';
-import { textoSimulacao } from './texto.ts';
+import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
 const MINIMO = 2_000;
 const MAXIMO = 100_000;
+const PASSO_BOTAO = 1_000;
+
+const limitar = (n: number) => Math.min(MAXIMO, Math.max(MINIMO, n));
 
 export function Simulador() {
   const [valor, setValor] = useState(65_000);
+  const [prazo, setPrazo] = useState(60);
   // Texto em digitação; null quando o campo só mostra o valor formatado.
   const [rascunho, setRascunho] = useState<string | null>(null);
-  const [aviso, setAviso] = useState('');
+  const [avisoValor, setAvisoValor] = useState('');
+  const [avisoCopia, setAvisoCopia] = useState('');
+
   const opcoes = simular(valor);
+  const escolhida = opcoes.find((o) => o.prazo === prazo)!;
+  const posicao = ((valor - MINIMO) / (MAXIMO - MINIMO)) * 100;
 
   function mudarValor(novo: number) {
-    setValor(novo);
-    setAviso('');
+    setValor(limitar(novo));
+    setAvisoValor('');
+    setAvisoCopia('');
   }
 
   function digitar(texto: string) {
     setRascunho(texto);
     const n = parseValor(texto);
-    if (n !== null && n >= MINIMO && n <= MAXIMO) mudarValor(n);
+    if (n !== null && n === limitar(n)) mudarValor(n);
   }
 
   function terminarDigitacao() {
-    const n = parseValor(rascunho ?? '');
+    const texto = rascunho ?? '';
+    const n = parseValor(texto);
     setRascunho(null);
-    if (n === null) return;
-    const limitado = Math.min(MAXIMO, Math.max(MINIMO, n));
-    setValor(limitado);
-    setAviso(limitado === n ? '' : 'A simulação vai de R$ 2 mil a R$ 100 mil.');
+    if (n === null) {
+      setAvisoValor(texto.trim() ? 'Digite só o valor, como 25.000.' : '');
+      return;
+    }
+    mudarValor(n);
+    if (n !== limitar(n)) setAvisoValor('A simulação vai de R$ 2 mil a R$ 100 mil.');
   }
 
   async function copiar() {
     try {
       await navigator.clipboard.writeText(textoSimulacao(valor, opcoes));
-      setAviso('Simulação copiada.');
+      setAvisoCopia('Simulação copiada.');
     } catch {
-      setAviso('Não foi possível copiar neste navegador.');
+      setAvisoCopia('Não foi possível copiar neste navegador.');
     }
   }
 
   return (
     <main className="sim-fundo">
       <section className="sim-cartao" aria-labelledby="sim-titulo">
-        <p className="sim-marca">BELOCORP · SIMULADOR EXPERIMENTAL</p>
-        <h1 id="sim-titulo">Proposta de plano programado</h1>
+        <div className="sim-ajuste">
+          <h1 id="sim-titulo">Simule o seu plano programado</h1>
 
-        <label className="sim-rotulo" htmlFor="sim-valor">Valor do plano</label>
-        <input
-          id="sim-valor"
-          className="sim-valor"
-          inputMode="decimal"
-          autoComplete="off"
-          value={rascunho ?? formatarReais(valor)}
-          placeholder={formatarReais(valor)}
-          onFocus={() => setRascunho('')}
-          onChange={(e) => digitar(e.target.value)}
-          onBlur={terminarDigitacao}
-          onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-        />
+          <label className="sim-rotulo" htmlFor="sim-valor">Valor do plano</label>
+          <div className="sim-valor-linha">
+            <input
+              id="sim-valor"
+              className="sim-valor"
+              inputMode="decimal"
+              autoComplete="off"
+              aria-describedby="sim-aviso-valor"
+              value={rascunho ?? formatarReais(valor)}
+              placeholder={formatarReais(valor)}
+              onFocus={() => setRascunho('')}
+              onChange={(e) => digitar(e.target.value)}
+              onBlur={terminarDigitacao}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+            />
+            <button type="button" className="sim-passo" aria-label="Diminuir R$ 1.000" disabled={valor <= MINIMO} onClick={() => mudarValor(valor - PASSO_BOTAO)}>
+              −
+            </button>
+            <button type="button" className="sim-passo" aria-label="Aumentar R$ 1.000" disabled={valor >= MAXIMO} onClick={() => mudarValor(valor + PASSO_BOTAO)}>
+              +
+            </button>
+          </div>
 
-        <input
-          type="range"
-          className="sim-barra"
-          aria-label="Ajustar o valor do plano"
-          aria-valuetext={formatarReais(valor)}
-          min={MINIMO}
-          max={MAXIMO}
-          step={500}
-          value={valor}
-          onChange={(e) => mudarValor(Number(e.target.value))}
-        />
-        <div className="sim-escala" aria-hidden="true">
-          <span>R$ 2 mil</span>
-          <span>R$ 50 mil</span>
-          <span>R$ 100 mil</span>
+          <input
+            type="range"
+            className="sim-barra"
+            style={{ '--p': posicao } as CSSProperties}
+            aria-label="Ajustar o valor do plano"
+            aria-valuetext={formatarReais(valor)}
+            min={MINIMO}
+            max={MAXIMO}
+            step={500}
+            value={valor}
+            onChange={(e) => mudarValor(Number(e.target.value))}
+          />
+          <div className="sim-escala" aria-hidden="true">
+            <span>R$ 2 mil</span>
+            <span>R$ 50 mil</span>
+            <span>R$ 100 mil</span>
+          </div>
+          <p className="sim-aviso" id="sim-aviso-valor" role="status">{avisoValor}</p>
         </div>
 
-        <table className="sim-tabela">
-          <thead>
-            <tr>
-              <th scope="col">Prazo</th>
-              <th scope="col">Parcela</th>
-              <th scope="col">Total das parcelas</th>
-            </tr>
-          </thead>
-          <tbody>
-            {opcoes.map((o) => (
-              <tr key={o.prazo}>
-                <th scope="row">{o.prazo}x</th>
-                <td>{formatarReais(o.parcela)}</td>
-                <td>{formatarReais(o.soma)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <fieldset className="sim-prazos">
+          <legend>Escolha em quantas vezes pagar</legend>
+          <div className="sim-colunas" aria-hidden="true">
+            <span>Prazo</span>
+            <span>Parcela</span>
+            <span>Total das parcelas</span>
+          </div>
+          {opcoes.map((o) => (
+            <label key={o.prazo} className="sim-opcao">
+              <input
+                type="radio"
+                name="prazo"
+                className="visually-hidden"
+                checked={o.prazo === prazo}
+                onChange={() => setPrazo(o.prazo)}
+                aria-label={`${o.prazo} vezes de ${formatarReais(o.parcela)}, total ${formatarReais(o.soma)}`}
+              />
+              <span>{o.prazo}x</span>
+              <strong>{formatarReais(o.parcela)}</strong>
+              <span>{formatarReais(o.soma)}</span>
+            </label>
+          ))}
+        </fieldset>
 
-        <button type="button" className="sim-copiar" onClick={copiar}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M9 9h11v11H9zM5 15H4V4h11v1" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-          </svg>
-          Copiar simulação
-        </button>
+        <div className="sim-resumo">
+          <p>
+            <span className="sim-resumo-prazo">{escolhida.prazo}x de</span>
+            <strong>{formatarReais(escolhida.parcela)}</strong>
+          </p>
+          <a className="sim-botao sim-botao-cheio" href={linkWhatsApp(valor, escolhida)} target="_blank" rel="noreferrer">
+            <WhatsAppIcon />
+            Falar com a Adriana
+          </a>
+        </div>
 
-        <p className="sim-nota">Estimativa baseada nas taxas inferidas. O total exibido não inclui a entrada.</p>
-        <p className="sim-aviso" role="status">{aviso}</p>
+        <div className="sim-rodape">
+          <button type="button" className="sim-botao" onClick={copiar}>Copiar simulação</button>
+          <p className="sim-aviso" role="status">{avisoCopia}</p>
+          <p className="sim-nota">
+            Estimativa sujeita a alterações e à confirmação no contrato. O total das parcelas não inclui a entrada.
+          </p>
+        </div>
       </section>
     </main>
   );

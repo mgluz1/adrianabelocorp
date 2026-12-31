@@ -21,7 +21,7 @@ View your app in AI Studio: https://ai.studio/apps/11616011-a4c6-48a4-9e7c-2116e
 
 ## Simulador de planos
 
-Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`), aberta a qualquer visitante: escolhe-se o valor do plano (R$ 2 mil a R$ 100 mil, na barra ou digitando), vê-se a parcela e o total de 12x a 120x e copia-se a simulação.
+Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`), aberta a qualquer visitante: escolhe-se o valor do plano (R$ 2 mil a R$ 100 mil, na barra ou digitando), vê-se a parcela e o total de 12x a 120x, escolhe-se um prazo e abre-se a conversa com a Adriana já preenchida, ou copia-se a simulação.
 
 - As taxas totais ficam em `src/simulador/calc.ts`. Foram inferidas das simulações de R$ 20 mil e R$ 25 mil e **precisam ser confirmadas com a tabela oficial**.
 - O total exibido não inclui a entrada.
