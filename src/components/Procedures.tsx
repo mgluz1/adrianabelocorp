@@ -6,8 +6,8 @@ export function Procedures() {
       <div className="container">
         <header className="section-head">
           <p className="eyebrow">Procedimentos</p>
-          <h2 id="procedimentos-titulo">Procedimentos atendidos</h2>
-          <p className="section-lede">Confirme na conversa a disponibilidade de cada procedimento na sua cidade.</p>
+          <h2 id="procedimentos-titulo">Planejamento para diferentes procedimentos</h2>
+          <p className="section-lede">Conheça algumas possibilidades. A indicação e a realização de cada procedimento dependem da avaliação médica e da disponibilidade do plano.</p>
         </header>
 
         <ul className="procedure-list">
@@ -19,3 +19,4 @@ export function Procedures() {
     </section>
   );
 }
+

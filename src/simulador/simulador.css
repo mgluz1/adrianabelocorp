@@ -381,3 +381,33 @@
     width: 100%;
   }
 }
+
+
+/* Entrada separada das parcelas para deixar clara a estrutura da proposta. */
+.sim-entrada {
+  border: 1px solid var(--fio);
+  background: var(--dark-deep);
+  border-radius: 12px;
+  margin: 24px 0 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sim-entrada strong {
+  color: var(--claro);
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+}
+.sim-entrada p {
+  color: var(--suave);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.sim-intro {
+  color: var(--suave);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: -12px 0 24px;
+}

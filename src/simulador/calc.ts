@@ -15,6 +15,16 @@ export const TABELA = [
   { prazo: 120, porMil: 600 },
 ] as const;
 
+// Entradas informadas nos dois exemplos de 30/12/2026. Não extrapolar.
+const ENTRADAS_DE_REFERENCIA = new Map<number, number>([
+  [20_000, 1_000],
+  [25_000, 1_200],
+]);
+
+export function entradaReferencia(valor: number): number | null {
+  return ENTRADAS_DE_REFERENCIA.get(valor) ?? null;
+}
+
 export type Opcao = {
   prazo: number;
   /** Valor de cada parcela, em reais inteiros. */
@@ -48,3 +58,4 @@ export function parseValor(texto: string): number | null {
 export function formatarReais(valor: number): string {
   return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
+
