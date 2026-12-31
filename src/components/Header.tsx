@@ -10,7 +10,7 @@ const abas: Array<{ id: Aba; href: string; label: string }> = [
 
 export function Header({ aba }: { aba: Aba }) {
   return (
-    <header className={aba === 'simulacao' ? 'site-header no-print' : 'site-header'}>
+    <header className="site-header">
       <div className="container header-inner">
         <a href="#topo" className="brand" aria-label="Adriana Belocorp, voltar ao início">
           <img src="/logo-640.webp" alt="Adriana Belocorp - Planos Programados" width={640} height={427} className="brand-logo" />

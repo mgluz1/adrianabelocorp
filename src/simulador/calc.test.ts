@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseValor, simular, whatsappNumero } from './calc.ts';
+import { parseValor, simular } from './calc.ts';
 
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
 
@@ -21,13 +21,6 @@ for (const [valor, parcelas] of SIMULACOES_REAIS) {
 test('a soma das parcelas usa a parcela já arredondada', () => {
   const de60 = simular(25000).find((o) => o.prazo === 60)!;
   assert.equal(de60.soma, 617 * 60);
-});
-
-test('carrega a taxa mensal divulgada na tabela', () => {
-  assert.deepEqual(
-    simular(1000).map((o) => o.taxaMes),
-    ['2,79%', '2%', '1,54%', '1,14%', '0,93%', '0,80%', '0,74%', '0,65%', '0,59%', '0,54%', '0,50%'],
-  );
 });
 
 test('meio real arredonda para cima, mesmo com centavos no valor', () => {
@@ -55,12 +48,4 @@ test('texto vazio ou sem número não vira valor', () => {
 
 test('rejeita texto ambíguo em vez de adivinhar um valor', () => {
   for (const t of ['25,000,00', '-500', '25 mil', '1,2.3']) assert.equal(parseValor(t), null, t);
-});
-
-test('completa o DDI do Brasil no WhatsApp da cliente', () => {
-  assert.equal(whatsappNumero('(62) 98122-4726'), '5562981224726');
-  assert.equal(whatsappNumero('62 8122-4726'), '556281224726');
-  assert.equal(whatsappNumero('+55 62 98122-4726'), '5562981224726');
-  assert.equal(whatsappNumero('98122-4726'), null);
-  assert.equal(whatsappNumero(''), null);
 });

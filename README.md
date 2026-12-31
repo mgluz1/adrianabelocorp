@@ -21,9 +21,8 @@ View your app in AI Studio: https://ai.studio/apps/11616011-a4c6-48a4-9e7c-2116e
 
 ## Simulador de planos
 
-Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`): informa-se o valor do plano e a entrada, escolhem-se as opções de 12x a 120x e a proposta pode ser enviada pelo WhatsApp, salva em PDF ou copiada. Nada é salvo; os dados somem ao recarregar.
+Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`), aberta a qualquer visitante: escolhe-se o valor do plano (R$ 2 mil a R$ 100 mil, na barra ou digitando), vê-se a parcela e o total de 12x a 120x e copia-se a simulação.
 
-- A aba é **pública**: qualquer visitante do site vê as parcelas e taxas.
 - As taxas totais ficam em `src/simulador/calc.ts`. Foram inferidas das simulações de R$ 20 mil e R$ 25 mil e **precisam ser confirmadas com a tabela oficial**.
-- A entrada não altera as parcelas. O "Entrada mais parcelas" da proposta supõe que ela é paga além das parcelas (a confirmar).
-- Testes do cálculo e do texto da proposta: `npm test` (Node 22.18 ou mais novo).
+- O total exibido não inclui a entrada.
+- Testes do cálculo e do texto copiado: `npm test` (Node 22.18 ou mais novo).

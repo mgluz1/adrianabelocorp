@@ -1,444 +1,174 @@
-/* Aba Simulação. Cores, fontes e botões vêm de ../index.css, os mesmos da landing. */
+/* Aba Simulação: cartão escuro, no modelo aprovado pelo Miguel. */
 
-.sim-titulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
+.sim-fundo {
+  min-height: 70vh;
+  padding: 24px 12px 48px;
+  background: #1f2021;
 }
 
-.sim-titulo h1 {
-  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
-  line-height: 1.15;
+.sim-cartao {
+  max-width: 664px;
+  margin: 0 auto;
+  padding: 16px;
+  border: 1px solid #4a4b4e;
+  border-radius: 14px;
+  background: #343537;
+  color: #fff;
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
-.sim-main {
-  padding-top: 24px;
-  padding-bottom: 64px;
+.sim-cartao :focus-visible {
+  outline-color: #fff;
 }
 
-.sim-grid {
-  display: grid;
-  gap: 20px;
-  align-items: start;
-}
-
-@media screen and (min-width: 900px) {
-  .sim-grid {
-    grid-template-columns: 380px minmax(0, 1fr);
-  }
-}
-
-.sim-painel {
-  padding: clamp(18px, 3vw, 28px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
-}
-
-/* ─── Formulário ─── */
-.sim-form {
-  display: grid;
-  gap: 16px;
-}
-
-.campo label {
+.sim-marca,
+.sim-rotulo,
+.sim-nota,
+.sim-aviso {
   display: block;
-  margin-bottom: 6px;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  color: #b4b5b7;
+  font-size: 0.75rem;
 }
 
-.campo input,
-.campo select,
-.campo textarea {
+.sim-cartao h1 {
+  margin: 16px 0 14px;
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(1.375rem, 5vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.sim-valor {
   box-sizing: border-box;
   width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  padding: 10px 14px;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-button);
-  background: var(--bg);
-  color: var(--text);
-  font: 400 1rem/1.4 var(--font-body);
-}
-
-.campo textarea {
-  resize: vertical;
-}
-
-.campo [aria-invalid="true"] {
-  border-color: #a3202f;
-}
-
-.campo-moeda {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.campo-moeda span {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.campo-valor input {
-  min-height: 68px;
-  color: var(--brand);
-  font: 600 2rem/1.2 var(--font-display);
-}
-
-.campo-ajuda,
-.campo-erro {
-  margin-top: 4px;
-  font-size: 0.8125rem;
-  color: var(--muted);
-}
-
-.campo-erro {
-  color: #a3202f;
-}
-
-.campo-erro:empty {
-  display: none;
-}
-
-/* ─── Opções ─── */
-.opcoes-topo {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.sim-opcoes h2,
-.proposta-acoes h2 {
-  font-size: 1.5rem;
-}
-
-.link-botao {
-  min-height: 44px;
   padding: 0;
   border: 0;
-  background: none;
-  color: var(--brand);
-  font: 600 0.9375rem var(--font-body);
-  text-decoration: underline;
-  cursor: pointer;
+  border-bottom: 1px dashed transparent;
+  background: transparent;
+  color: #fff;
+  font: 700 2rem/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.opcoes-vazio,
-.opcoes-ajuda,
-.opcoes-nota {
-  color: var(--muted);
-  font-size: 0.875rem;
+.sim-valor:hover,
+.sim-valor:focus {
+  border-bottom-color: #6b6c6f;
 }
 
-.opcoes-vazio {
-  padding: 32px 0;
+.sim-valor::placeholder {
+  color: #7d7e81;
 }
 
-.opcoes-nota {
-  margin-top: 14px;
-}
-
-.opcoes-lista {
+/* ─── Barra deslizante ─── */
+.sim-barra {
+  appearance: none;
+  width: 100%;
+  height: 22px;
   margin: 8px 0 0;
-  padding: 0;
-  list-style: none;
-  font-variant-numeric: tabular-nums;
-}
-
-.opcao {
-  display: flex;
-  align-items: center;
-  border-top: 1px solid var(--line);
-}
-
-.opcao.em-destaque {
-  background: var(--rose);
-}
-
-.opcao label {
-  flex: 1;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 14px;
-  padding: 10px 8px;
+  border-radius: 999px;
+  background: #454648;
   cursor: pointer;
 }
 
-.opcao input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--brand);
+.sim-barra::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
 }
 
-.opcao small {
-  display: block;
-  color: var(--muted);
-  font: 400 0.75rem/1.4 var(--font-body);
-}
-
-.opcao-prazo {
-  font: 600 1.125rem/1.3 var(--font-display);
-}
-
-.opcao-valor {
-  color: var(--brand);
-  font: 600 1.375rem/1.3 var(--font-display);
-  text-align: right;
-}
-
-.estrela {
-  width: 44px;
-  height: 44px;
+.sim-barra::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
   border: 0;
-  background: none;
-  color: var(--brand);
-  font-size: 1.375rem;
-  cursor: pointer;
+  border-radius: 50%;
+  background: #fff;
 }
 
-/* ─── Ações ─── */
-.sim-proposta {
-  margin-top: 40px;
-}
-
-.proposta-acoes {
+.sim-escala {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  max-width: 794px;
-  margin: 0 auto 16px;
-}
-
-.proposta-acoes h2,
-.proposta-aviso {
-  width: 100%;
-}
-
-.proposta-aviso {
-  min-height: 1.4em;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.btn-whatsapp {
-  background: var(--whatsapp);
-  color: #fff;
-}
-
-.btn-whatsapp:hover {
-  background: var(--whatsapp-hover);
-}
-
-/* ─── Folha da proposta ─── */
-.folha {
-  max-width: 794px;
-  margin: 0 auto;
-  padding: clamp(20px, 5vw, 48px);
-  background: var(--surface);
-  box-shadow: 0 24px 48px -28px rgba(62, 34, 50, 0.45);
-  font-variant-numeric: tabular-nums;
-}
-
-.folha-topo {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
+  padding: 6px 0 28px;
+  border-bottom: 1px solid #47484a;
+  font-size: 0.6875rem;
+  white-space: nowrap;
 }
 
-/* o "fio de planejamento" da landing */
-.folha-topo::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--line), var(--brand));
-}
-
-.folha-topo img {
-  width: 150px;
-  border-radius: 10px;
-}
-
-.folha-topo h3 {
-  color: var(--brand);
-  font-size: 1.375rem;
-}
-
-.folha-topo p {
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.folha-dados {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 36px;
-  margin: 20px 0;
-}
-
-.folha-dados dt {
-  color: var(--muted);
-  font-size: 0.8125rem;
-}
-
-.folha-dados dd {
-  margin: 0;
-  font: 600 1.25rem/1.3 var(--font-display);
-  overflow-wrap: anywhere;
-}
-
-.folha-destaque {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 20px;
-  padding: 18px 22px;
-  border-radius: var(--radius-button);
-  background: var(--dark);
-  color: #f4ebef;
-}
-
-.folha-destaque-parcela {
-  color: #fff;
-  font: 600 2.25rem/1.15 var(--font-display);
-}
-
-.folha-destaque-parcela span {
-  font-size: 1.125rem;
-  font-weight: 500;
-}
-
-.folha-tabela {
+/* ─── Tabela ─── */
+.sim-tabela {
   width: 100%;
+  margin-top: 20px;
   border-collapse: collapse;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 
-.folha-tabela th,
-.folha-tabela td {
-  padding: 8px 6px;
-  border-bottom: 1px solid var(--line);
+.sim-tabela th,
+.sim-tabela td {
+  height: 32px;
+  padding: 0;
+  border-bottom: 1px solid #424345;
   text-align: right;
+  white-space: nowrap;
 }
 
-.folha-tabela th:first-child {
+.sim-tabela th:first-child {
+  width: 20%;
   text-align: left;
 }
 
-.folha-tabela thead th {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  vertical-align: bottom;
-}
-
-.folha-tabela tr.em-destaque {
-  background: var(--rose);
+.sim-tabela thead th {
+  color: #b4b5b7;
   font-weight: 600;
 }
 
-.folha-observacao {
-  margin-top: 18px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.sim-tabela thead th:nth-child(2) {
+  width: 33%;
 }
 
-.folha-rodape {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.5;
+.sim-tabela tbody th,
+.sim-tabela td:nth-child(2) {
+  font-weight: 700;
 }
 
-.folha-rodape ul {
-  margin: 0 0 10px;
-  padding-left: 16px;
-  list-style: disc;
+.sim-tabela td:last-child {
+  color: #b4b5b7;
 }
 
-/* Celulares estreitos: valores altos precisam caber nas quatro colunas */
-@media screen and (max-width: 420px) {
-  .proposta-acoes .btn {
-    width: 100%;
-  }
-
-  .folha {
-    padding: 14px;
-  }
-
-  .folha-tabela {
-    font-size: 0.75rem;
-  }
-
-  .folha-tabela th,
-  .folha-tabela td {
-    padding-inline: 2px;
-  }
-
-  .folha-tabela thead th {
-    font-size: 0.6875rem;
-  }
+.sim-tabela tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
-/* ─── PDF: só a folha, em uma página A4 ─── */
-@media print {
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
+/* ─── Copiar ─── */
+.sim-copiar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  margin: 14px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f2021;
+  font: 500 0.8125rem system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
 
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
+.sim-copiar:hover {
+  background: #e8e8e9;
+}
 
-  body {
-    background: #fff;
-  }
+.sim-copiar svg {
+  width: 15px;
+  height: 15px;
+}
 
-  .no-print {
-    display: none !important;
-  }
-
-  .sim-main {
-    max-width: none;
-    padding: 0;
-  }
-
-  .sim-proposta {
-    margin: 0;
-  }
-
-  .folha {
-    max-width: none;
-    padding: 0;
-    box-shadow: none;
-  }
-
-  .folha-tabela th,
-  .folha-tabela td {
-    padding-top: 6px;
-    padding-bottom: 6px;
-  }
-
-  .folha-tabela tr,
-  .folha-destaque,
-  .folha-rodape {
-    break-inside: avoid;
-  }
+.sim-aviso:not(:empty) {
+  margin-top: 8px;
+  color: #fff;
 }
