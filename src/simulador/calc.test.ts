@@ -18,11 +18,6 @@ for (const [valor, parcelas] of SIMULACOES_REAIS) {
   });
 }
 
-test('a soma das parcelas usa a parcela já arredondada', () => {
-  const de60 = simular(25000).find((o) => o.prazo === 60)!;
-  assert.equal(de60.soma, 617 * 60);
-});
-
 test('meio real arredonda para cima, mesmo com centavos no valor', () => {
   // 30.000,30 × 1,60 / 120 = 400,004 e 1.200 × 1,335 / 12 = 133,50
   assert.equal(simular(30000.3).at(-1)!.parcela, 400);

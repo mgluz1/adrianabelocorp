@@ -29,8 +29,6 @@ export type Opcao = {
   prazo: number;
   /** Valor de cada parcela, em reais inteiros. */
   parcela: number;
-  /** Parcela × prazo. Não inclui a entrada. */
-  soma: number;
 };
 
 export function simular(valor: number): Opcao[] {
@@ -42,7 +40,7 @@ export function simular(valor: number): Opcao[] {
     const denominador = prazo * 100_000;
     // Arredonda para o real mais próximo (meio para cima), sem erro de ponto flutuante.
     const parcela = Math.floor((2 * numerador + denominador) / (2 * denominador));
-    return { prazo, parcela, soma: parcela * prazo };
+    return { prazo, parcela };
   });
 }
 

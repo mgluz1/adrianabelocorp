@@ -112,14 +112,11 @@ export function Simulador() {
           </div>
         </div>
 
-
-
         <fieldset className="sim-prazos">
           <legend>Escolha em quantas vezes pagar</legend>
           <div className="sim-colunas" aria-hidden="true">
             <span>Prazo</span>
             <span>Parcela</span>
-            <span>Total das parcelas</span>
           </div>
           {opcoes.map((o) => (
             <label key={o.prazo} className="sim-opcao">
@@ -129,11 +126,10 @@ export function Simulador() {
                 className="visually-hidden"
                 checked={o.prazo === prazo}
                 onChange={() => setPrazo(o.prazo)}
-                aria-label={`${o.prazo} vezes de ${formatarReais(o.parcela)}, total ${formatarReais(o.soma)}`}
+                aria-label={`${o.prazo} vezes de ${formatarReais(o.parcela)}`}
               />
               <span>{o.prazo}x</span>
               <strong>{formatarReais(o.parcela)}</strong>
-              <span>{formatarReais(o.soma)}</span>
             </label>
           ))}
         </fieldset>
@@ -143,9 +139,9 @@ export function Simulador() {
             <span className="sim-resumo-prazo">{escolhida.prazo}x de</span>
             <strong>{formatarReais(escolhida.parcela)}</strong>
           </p>
-          <a className="sim-botao sim-botao-cheio" href={linkWhatsApp(valor, escolhida)} target="_blank" rel="noreferrer">
+          <a className="sim-botao sim-botao-cheio" href={linkWhatsApp(valor, escolhida)} aria-label="Confirmar valores no WhatsApp" target="_blank" rel="noreferrer">
             <WhatsAppIcon />
-            Confirmar valores no WhatsApp
+            <span>Confirmar<span className="sim-so-largo"> valores no WhatsApp</span></span>
           </a>
         </div>
 
@@ -153,7 +149,7 @@ export function Simulador() {
           <button type="button" className="sim-botao" onClick={copiar}>Copiar simulação</button>
           <p className="sim-aviso" role="status">{avisoCopia}</p>
           <p className="sim-nota">
-            Estimativa baseada nas simulações de referência. O total das parcelas não inclui a entrada. Confirme o custo total, a entrada, as taxas, a carência e as condições de liberação com a Adriana.
+            Estimativa baseada nas simulações de referência. As parcelas não incluem a entrada. Confirme o custo total, a entrada, as taxas, a carência e as condições de liberação com a Adriana.
           </p>
         </div>
       </section>

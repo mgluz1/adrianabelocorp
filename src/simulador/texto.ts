@@ -8,10 +8,10 @@ export function textoSimulacao(valor: number, opcoes: Opcao[]): string {
     'Adriana Belocorp | Simulação de plano programado',
     `Valor do plano: ${formatarReais(valor)}`,
     '',
-    ...opcoes.map((o) => `${o.prazo}x de ${formatarReais(o.parcela)} (total ${formatarReais(o.soma)})`),
+    ...opcoes.map((o) => `${o.prazo}x de ${formatarReais(o.parcela)}`),
     '',
     `Entrada de referência: ${entrada === null ? 'a confirmar com a Adriana' : formatarReais(entrada) + ' (sujeita à confirmação)'}`,
-    'Estimativa preliminar. O total das parcelas não inclui a entrada. Confirme os valores, taxas, prazos e regras de liberação.'
+    'Estimativa preliminar. As parcelas não incluem a entrada. Confirme o custo total, taxas, prazos e regras de liberação.'
   ].join('\n');
 }
 

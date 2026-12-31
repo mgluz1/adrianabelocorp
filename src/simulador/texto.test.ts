@@ -3,13 +3,14 @@ import { test } from 'node:test';
 import { simular } from './calc.ts';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
-test('copia a simulação com parcela e total de cada prazo, em centavos', () => {
+test('copia a simulação com a parcela de cada prazo, em centavos, sem o total', () => {
   // Intl usa espaço inquebrável depois de "R$".
   const t = textoSimulacao(65000, simular(65000)).replace(/\u00a0/g, ' ');
   assert.match(t, /Valor do plano: R\$ 65\.000,00/);
-  assert.match(t, /12x de R\$ 7\.231,00 \(total R\$ 86\.772,00\)/);
-  assert.match(t, /120x de R\$ 867,00 \(total R\$ 104\.040,00\)/);
-  assert.match(t, /não inclui a entrada/);
+  assert.match(t, /^12x de R\$ 7\.231,00$/m);
+  assert.match(t, /^120x de R\$ 867,00$/m);
+  assert.doesNotMatch(t, /86\.772|104\.040/);
+  assert.match(t, /não incluem a entrada/);
 });
 
 test('abre a conversa com a Adriana já com o plano e o prazo escolhidos', () => {
