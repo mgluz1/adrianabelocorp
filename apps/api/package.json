@@ -4,13 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/dev.ts"
+    "dev": "node --watch src/dev.ts",
+    "build": "esbuild netlify/api.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/api.mjs --banner:js=\"import{createRequire as criarRequire}from'node:module';const require=criarRequire(import.meta.url);\""
   },
   "dependencies": {
     "@adriana/auth": "*",
     "@adriana/database": "*",
     "@adriana/simulator": "*",
     "@adriana/types": "*",
+    "esbuild": "^0.25.12",
     "hono": "^5.0.7"
   },
   "devDependencies": {

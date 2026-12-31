@@ -14,7 +14,7 @@
     "dev": "npm run dev -w @adriana/website",
     "dev:crm": "npm run dev -w @adriana/crm",
     "dev:api": "npm run dev -w @adriana/api",
-    "build": "npm run build -w @adriana/website && npm run build -w @adriana/crm",
+    "build": "npm run build -w @adriana/website && npm run build -w @adriana/crm && npm run build -w @adriana/api",
     "lint": "tsc --noEmit",
     "test": "node --test \"packages/*/src/*.test.ts\" \"apps/website/src/**/*.test.ts\" \"apps/api/test/*.test.ts\"",
     "db:migrate": "npm run migrate -w @adriana/database"

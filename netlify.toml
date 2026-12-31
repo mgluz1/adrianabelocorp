@@ -2,13 +2,11 @@
 [build]
   command = "npm run build"
   publish = "dist"
-  functions = "apps/api/netlify"
+  # O build junta a API em um arquivo: a Netlify não compila os pacotes internos em TypeScript.
+  functions = "apps/api/dist"
 
 [build.environment]
   NODE_VERSION = "22"
-
-[functions]
-  node_bundler = "esbuild"
 
 [[redirects]]
   from = "/proposta/*"
