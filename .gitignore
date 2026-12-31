@@ -8,3 +8,6 @@ coverage/
 !.env.example
 
 .gitdata/
+
+# Estado local da Netlify
+.netlify/
