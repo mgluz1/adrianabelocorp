@@ -422,3 +422,16 @@
     display: none;
   }
 }
+
+/* Pedido de contato: vai para o CRM com o valor e o prazo escolhidos. */
+.sim-contato { display: grid; gap: 14px; grid-column: 1 / -1; padding: clamp(18px, 3vw, 28px); border-radius: 18px; background: var(--dark-deep); }
+.sim-contato h2 { color: var(--claro); font-size: 1.5rem; }
+.sim-contato p { color: var(--suave); }
+.sim-contato-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.sim-contato-campos label { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+.sim-contato-campos input { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid #a48c98; border-radius: 12px; background: var(--dark); color: #fff; font: 400 1rem var(--font-body); }
+.sim-contato-campos input::placeholder { color: #b9a5af; }
+.sim-aceite { display: flex; gap: 12px; color: var(--suave); font-size: 0.875rem; line-height: 1.5; cursor: pointer; }
+.sim-aceite input { flex-shrink: 0; width: 22px; height: 22px; margin: 0; accent-color: var(--focus-on-dark); }
+.sim-contato .sim-botao { justify-self: start; }
+.sim-contato-erro a { color: #fff; }

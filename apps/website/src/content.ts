@@ -1,7 +1,9 @@
-// Textos, links e mídias da landing. Itens marcados como "a confirmar" em REDESIGN.md
+// Textos, links e mídias da landing. Itens marcados como "a confirmar" em docs/REDESIGN.md
 // vêm da página anterior e precisam de confirmação da cliente antes da publicação.
 
-export const WHATSAPP_URL = 'https://wa.me/556281224726';
+import { WHATSAPP_URL } from '@adriana/ui/marca';
+
+export { WHATSAPP_URL };
 export const INSTAGRAM_URL = 'https://www.instagram.com/adrianalhuz/';
 
 // Cada mensagem explicita o motivo do contato sem enviar dados automaticamente.

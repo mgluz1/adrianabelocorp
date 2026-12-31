@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { COOKIE, DURACAO_MS, conferirSenha, criarHash, iguais, novoToken, senhaFraca, sha256 } from '@adriana/auth';
 import type { Banco, Consulta } from '@adriana/database';
 import { simular } from '@adriana/simulator';
-import * as T from '@adriana/types';
+import * as T from '@adriana/types/entradas';
 import { ATIVIDADE, COMISSAO, CONTATO, CONTRATO, PARA_RECUPERAR, PROPOSTA, TAREFA, avancarEtapa, lerAjustes, moverEtapa, painel, registrar } from './consultas.ts';
 import { csv } from './csv.ts';
 import { assinaturaValida, enviarTexto, lerWebhook, type ConfigWhatsApp } from './whatsapp.ts';
@@ -256,7 +256,7 @@ export function criarApp({ banco, codigoInstalacao, whatsapp = null }: Opcoes) {
   app.get('/dashboard', async (c) => c.json(await painel(q)));
   app.get('/settings', async (c) => c.json(await lerAjustes(q)));
   app.put('/settings', async (c) => {
-    const d = await ler(c, T.Ajustes);
+    const d = await ler(c, T.AjustesEntrada);
     await q(`INSERT INTO settings (key, value) VALUES ('crm', $1) ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = now()`, [JSON.stringify(d)]);
     return c.json(d);
   });

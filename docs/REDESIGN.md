@@ -1,3 +1,5 @@
+> Documento da fase da landing page. Os caminhos `src/` citados ficam hoje em `apps/website/src/`; o cálculo está em `packages/simulator`.
+
 # Redesign da landing Adriana Belocorp
 
 Documento de decisões, mapa de tokens, variantes de mídia e pendências. A análise que originou o redesign está em `Plano-Redesign-Adriana-MGLabs.md`.

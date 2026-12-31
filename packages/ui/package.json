@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.tsx",
+    "./marca": "./src/marca.ts",
     "./tokens.css": "./src/tokens.css",
     "./ui.css": "./src/ui.css"
   },

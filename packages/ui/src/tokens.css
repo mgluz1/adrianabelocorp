@@ -16,6 +16,13 @@
   --line: #D8C4CD;
   --star: #B7791F;
 
+  /* Interface do CRM. As duas séries dos gráficos passam no teste de daltonismo e contraste. */
+  --borda-campo: #9A8590;
+  --erro: #A3262E;
+  --erro-fundo: #FBEAEA;
+  --serie-1: #963A63;
+  --serie-2: #C98324;
+
   --whatsapp: #1B7A48;
   --whatsapp-hover: #155F39;
 

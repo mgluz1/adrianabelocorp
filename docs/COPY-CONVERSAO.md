@@ -1,3 +1,5 @@
+> Documento da fase da landing page. Os caminhos `src/` citados ficam hoje em `apps/website/src/`; o cálculo está em `packages/simulator`.
+
 # Auditoria comercial e evolução da copy
 
 ## Fundamentos aplicados

@@ -1,0 +1,68 @@
+/* Componentes do CRM. As cores vêm de tokens.css, as mesmas do site. */
+.ui-icone { width: 20px; height: 20px; flex-shrink: 0; }
+
+.ui-botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 8px 18px; border: 0; border-radius: var(--radius-button);
+  font: 600 0.9375rem/1.25 var(--font-body); text-align: center; text-decoration: none; cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), scale 0.18s var(--ease);
+}
+.ui-botao svg { width: 18px; height: 18px; flex-shrink: 0; }
+.ui-botao:active { scale: 0.97; }
+.ui-botao:disabled { opacity: 0.55; cursor: progress; }
+.ui-pequeno { min-height: 40px; padding: 6px 12px; font-size: 0.875rem; }
+.ui-cheio { background: var(--brand); color: var(--on-brand); }
+.ui-linha { background: var(--surface); color: var(--brand); box-shadow: inset 0 0 0 1px var(--line); }
+.ui-texto { background: transparent; color: var(--brand); padding-inline: 10px; }
+.ui-whatsapp { background: var(--whatsapp); color: #fff; }
+.ui-perigo { background: transparent; color: var(--erro); padding-inline: 10px; }
+@media (hover: hover) {
+  .ui-cheio:hover { background: var(--dark); }
+  .ui-linha:hover, .ui-texto:hover { background: var(--rose); }
+  .ui-whatsapp:hover { background: var(--whatsapp-hover); }
+  .ui-perigo:hover { background: var(--erro-fundo); }
+}
+
+.ui-so-icone {
+  display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; padding: 0;
+  border: 0; border-radius: 12px; background: transparent; color: var(--brand); cursor: pointer;
+}
+.ui-so-icone:hover { background: var(--rose); }
+
+.ui-campo { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ui-largo { grid-column: 1 / -1; }
+.ui-rotulo { font-size: 0.875rem; font-weight: 600; }
+.ui-dica { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+/* 16px evita o zoom automático do iPhone ao tocar no campo. */
+.ui-entrada {
+  width: 100%; min-width: 0; min-height: 46px; padding: 10px 14px; border: 1px solid var(--borda-campo); border-radius: 12px;
+  background: var(--surface); color: var(--text); font: 400 1rem/1.4 var(--font-body);
+}
+textarea.ui-entrada { min-height: 104px; resize: vertical; }
+.ui-entrada:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: var(--focus); }
+
+.ui-janela {
+  width: min(620px, calc(100vw - 32px)); max-height: min(88dvh, 900px); padding: 0 24px 24px; border: 0; border-radius: 22px;
+  background: var(--bg); color: var(--text); overflow-y: auto; overscroll-behavior: contain;
+}
+.ui-janela::backdrop { background: rgba(46, 26, 37, 0.6); }
+.ui-janela > header {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-inline: -24px; padding: 16px 14px 12px 24px; background: var(--bg);
+}
+.ui-janela h2 { font-size: 1.375rem; }
+@media (max-width: 639px) {
+  .ui-janela {
+    width: 100%; max-width: none; margin: auto 0 0; padding: 0 18px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0;
+  }
+  .ui-janela > header { margin-inline: -18px; padding-left: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ui-janela[open] { animation: ui-subir 0.28s var(--ease); }
+  @keyframes ui-subir { from { opacity: 0; transform: translateY(20px); } }
+}
+
+.ui-vazio { padding: 28px 20px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); }
+.ui-vazio-titulo { margin: 0; color: var(--text); font-weight: 600; }
+.ui-vazio p + p { margin: 4px 0 0; }
+.ui-vazio .ui-botao { margin-top: 14px; }

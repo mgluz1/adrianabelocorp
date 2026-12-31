@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { WhatsAppIcon } from '../components/icons';
 import { entradaReferencia, formatarReais, parseValor, simular } from '@adriana/simulator';
+import { PedirContato } from './PedirContato.tsx';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
 const MINIMO = 2_000;
@@ -144,6 +145,8 @@ export function Simulador() {
             <span>Confirmar<span className="sim-so-largo"> valores no WhatsApp</span></span>
           </a>
         </div>
+
+        <PedirContato valor={valor} opcao={escolhida} />
 
         <div className="sim-rodape">
           <button type="button" className="sim-botao" onClick={copiar}>Copiar simulação</button>

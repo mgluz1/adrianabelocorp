@@ -1,3 +1,5 @@
+> Documento da fase da landing page. Os caminhos `src/` citados ficam hoje em `apps/website/src/`; o cálculo está em `packages/simulator`.
+
 # PLAN: landing da Adriana Belocorp
 
 - Modo: site oficial, já no ar.

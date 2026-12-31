@@ -1,5 +1,5 @@
 import type { Consulta } from '@adriana/database';
-import { AJUSTES_PADRAO, Ajustes, type Etapa } from '@adriana/types';
+import { AJUSTES_PADRAO, AjustesEntrada, type Ajustes, type Etapa } from '@adriana/types/entradas';
 
 /** "Hoje" é sempre o de Brasília, não o do servidor. */
 export const HOJE = `(now() AT TIME ZONE 'America/Sao_Paulo')::date`;
@@ -46,7 +46,7 @@ export const PARA_RECUPERAR = `
 
 export async function lerAjustes(q: Consulta): Promise<Ajustes> {
   const [l] = await q(`SELECT value FROM settings WHERE key = 'crm'`);
-  const r = Ajustes.safeParse({ ...AJUSTES_PADRAO, ...l?.value });
+  const r = AjustesEntrada.safeParse({ ...AJUSTES_PADRAO, ...l?.value });
   return r.success ? r.data : AJUSTES_PADRAO;
 }
 
