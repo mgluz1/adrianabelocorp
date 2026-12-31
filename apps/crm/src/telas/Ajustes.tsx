@@ -5,7 +5,7 @@ import { api, useAcao, useDados } from '../api';
 import { lerCentavos, lerPercentual, paraCampo } from '../formato';
 import { Cabecalho, Carregar } from '../pecas';
 
-export function Ajustes({ usuario, whatsappApi }: { usuario: { nome: string; email: string }; whatsappApi: boolean }) {
+export function Ajustes({ usuario, whatsappApi }: { usuario: { nome: string; usuario: string }; whatsappApi: boolean }) {
   const ajustes = useDados<TAjustes>('/settings');
   const [ocupado, executar] = useAcao();
   return (
@@ -14,9 +14,9 @@ export function Ajustes({ usuario, whatsappApi }: { usuario: { nome: string; ema
       <Carregar de={ajustes}>{(a) => <Formulario inicial={a} />}</Carregar>
       <section className="painel"><h2>WhatsApp</h2>
         <p className="apoio">{whatsappApi ? 'A API oficial está ligada: as respostas das clientes entram no histórico.' : 'As mensagens abrem no seu WhatsApp, prontas para revisar e enviar. Para receber as respostas aqui dentro, é preciso ligar a API oficial da Meta.'}</p></section>
-      <section className="painel"><h2>Trocar senha</h2><p className="apoio">Conta: {usuario.email}. A troca desconecta os outros aparelhos.</p>
+      <section className="painel"><h2>Trocar senha</h2><p className="apoio">Usuário: {usuario.usuario}. A troca desconecta os outros aparelhos.</p>
         <form className="grade-form" onSubmit={async (e) => { e.preventDefault(); const f = e.currentTarget; if (await executar(() => api('POST', '/auth/password', Object.fromEntries(new FormData(f))), 'Senha trocada.')) f.reset(); }}>
-          <input type="hidden" autoComplete="username" value={usuario.email} readOnly />
+          <input type="hidden" autoComplete="username" value={usuario.usuario} readOnly />
           <Campo rotulo="Senha atual"><input className="ui-entrada" type="password" name="atual" required autoComplete="current-password" /></Campo>
           <Campo rotulo="Nova senha" dica="Pelo menos 10 caracteres, com letra e número."><input className="ui-entrada" type="password" name="nova" required minLength={10} autoComplete="new-password" /></Campo>
           <div className="rodape-form ui-largo"><Botao type="submit" tom="linha" disabled={ocupado}>Trocar senha</Botao></div>

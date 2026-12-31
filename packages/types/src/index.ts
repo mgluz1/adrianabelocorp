@@ -87,4 +87,4 @@ export type Painel = {
   paraRecuperar: number;
 };
 export type PropostaPublica = Pick<Proposta, 'numero' | 'valorCentavos' | 'prazo' | 'parcelaCentavos' | 'entradaCentavos' | 'mensagem' | 'validade' | 'vencida'> & { nome: string; opcoes: { prazo: number; parcela: number }[] };
-export type Sessao = { usuario: { nome: string; email: string } | null; precisaCriarConta: boolean; whatsappApi: boolean };
+export type Sessao = { usuario: { nome: string; usuario: string } | null; whatsappApi: boolean };

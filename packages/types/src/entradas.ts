@@ -35,8 +35,8 @@ export const LeadDoSite = z.object({
   empresa: z.string().max(200).optional(),
 });
 
-export const Entrar = z.object({ email: z.email('E-mail inválido.').max(160).toLowerCase(), senha: z.string().min(1, 'Informe a senha.').max(128) });
-export const PrimeiraConta = Entrar.extend({ nome, codigo: z.string().min(1, 'Informe o código de instalação.').max(200) });
+export const Usuario = z.string().trim().toLowerCase().min(1, 'Informe o usuário.').max(60).regex(/^[a-z0-9._@-]+$/, 'O usuário aceita letras sem acento, números, ponto, hífen e sublinhado.');
+export const Entrar = z.object({ usuario: Usuario, senha: z.string().min(1, 'Informe a senha.').max(128) });
 export const TrocarSenha = z.object({ atual: z.string().min(1).max(128), nova: z.string().max(128) });
 
 const camposDoContato = {

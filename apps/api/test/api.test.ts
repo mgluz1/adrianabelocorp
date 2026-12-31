@@ -7,6 +7,7 @@ import pg from 'pg';
 import { conectar, type Banco } from '@adriana/database';
 import { migrar } from '../../../packages/database/src/migrate.ts';
 import { criarApp } from '../src/app.ts';
+import { salvarConta } from '../src/conta.ts';
 import { csv } from '../src/csv.ts';
 
 const servidor = process.env.TEST_DATABASE_URL;
@@ -55,7 +56,7 @@ before(async () => {
   url.pathname = `/${nomeBanco}`;
   banco = conectar(url.href);
   await migrar(banco);
-  app = criarApp({ banco, codigoInstalacao: 'codigo-certo', whatsapp: wa });
+  app = criarApp({ banco, whatsapp: wa });
 });
 after(async () => {
   if (!banco) return;
@@ -69,21 +70,31 @@ test('CRM', { skip: pular }, async (t) => {
       assert.equal((await api('GET', c)).status, 401, c);
   });
 
-  await t.test('primeira conta exige o código e só pode ser criada uma vez', async () => {
-    const conta = { nome: 'Adriana', email: 'Adriana@Teste.com', senha: 'planos-2027', codigo: 'errado' };
-    assert.equal((await api('POST', '/auth/setup', conta)).status, 403);
-    assert.equal((await api('POST', '/auth/setup', { ...conta, codigo: 'codigo-certo', senha: 'curta1' })).status, 400);
-    const r = await api('POST', '/auth/setup', { ...conta, codigo: 'codigo-certo' });
-    assert.equal(r.status, 201, r.texto);
+  await t.test('a conta é criada pelo comando e o usuário não diferencia maiúsculas', async () => {
+    await assert.rejects(salvarConta(banco.q, { nome: 'Adriana', usuario: 'adriana', senha: 'curta1' }), /10 caracteres/);
+    await assert.rejects(salvarConta(banco.q, { nome: 'Adriana', usuario: 'com espaço', senha: 'planos-2027' }), /usuário/i);
+    await salvarConta(banco.q, { nome: 'Adriana', usuario: 'Adriana', senha: 'senha-antiga-1' });
+    assert.equal((await api('POST', '/auth/login', { usuario: 'adriana', senha: 'senha-antiga-1' })).status, 200);
+    // Rodar de novo troca a senha e desconecta quem estava dentro.
+    await salvarConta(banco.q, { nome: 'Adriana', usuario: 'adriana', senha: 'planos-2027' });
+    assert.equal((await banco.q('SELECT 1 FROM users')).length, 1);
+    assert.equal((await banco.q('SELECT 1 FROM sessions')).length, 0);
+    const r = await api('POST', '/auth/login', { usuario: ' ADRIANA ', senha: 'planos-2027' });
+    assert.equal(r.status, 200, r.texto);
     assert.match(r.headers.get('set-cookie')!, /HttpOnly/i);
-    assert.equal((await api('POST', '/auth/setup', { ...conta, codigo: 'codigo-certo', email: 'outra@teste.com' })).status, 409);
+    cookie = r.headers.get('set-cookie')!.split(';')[0];
+    assert.deepEqual((await api('GET', '/auth/me')).corpo.usuario, { nome: 'Adriana', usuario: 'adriana' });
+  });
+
+  await t.test('ninguém cria conta pela internet', async () => {
+    assert.equal((await api('POST', '/auth/setup', { nome: 'X', usuario: 'x', senha: 'planos-2027' }, { cookie: '' })).status, 401);
   });
 
   await t.test('login certo entra, errado não, e o excesso é barrado', async () => {
     const ip = { 'x-nf-client-connection-ip': '9.9.9.9' };
-    for (let i = 0; i < 8; i++) assert.equal((await api('POST', '/auth/login', { email: 'adriana@teste.com', senha: 'errada' }, ip)).status, 401);
-    assert.equal((await api('POST', '/auth/login', { email: 'adriana@teste.com', senha: 'planos-2027' }, ip)).status, 429);
-    const r = await api('POST', '/auth/login', { email: 'adriana@teste.com', senha: 'planos-2027' });
+    for (let i = 0; i < 8; i++) assert.equal((await api('POST', '/auth/login', { usuario: 'adriana', senha: 'errada' }, ip)).status, 401);
+    assert.equal((await api('POST', '/auth/login', { usuario: 'adriana', senha: 'planos-2027' }, ip)).status, 429);
+    const r = await api('POST', '/auth/login', { usuario: 'adriana', senha: 'planos-2027' });
     assert.equal(r.status, 200, r.texto);
     cookie = r.headers.get('set-cookie')!.split(';')[0];
     assert.equal((await api('GET', '/contacts')).status, 200);

@@ -56,7 +56,7 @@ export function App() {
       </main>
     );
   }
-  if (!sessao.usuario) return <><Entrar primeira={sessao.precisaCriarConta} aoEntrar={recarregar} /><Avisos /></>;
+  if (!sessao.usuario) return <><Entrar aoEntrar={recarregar} /><Avisos /></>;
 
   async function sair() {
     try {

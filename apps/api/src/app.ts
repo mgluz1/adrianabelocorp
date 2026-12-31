@@ -9,8 +9,8 @@ import { ATIVIDADE, COMISSAO, CONTATO, CONTRATO, PARA_RECUPERAR, PROPOSTA, TAREF
 import { csv } from './csv.ts';
 import { assinaturaValida, enviarTexto, lerWebhook, type ConfigWhatsApp } from './whatsapp.ts';
 
-export type Opcoes = { banco: Banco; codigoInstalacao?: string; whatsapp?: ConfigWhatsApp | null };
-type Usuario = { id: string; name: string; email: string; password_hash: string };
+export type Opcoes = { banco: Banco; whatsapp?: ConfigWhatsApp | null };
+type Usuario = { id: string; name: string; username: string; password_hash: string };
 type Env = { Variables: { usuario: Usuario } };
 
 class Falha extends Error {
@@ -52,7 +52,7 @@ const COLUNAS_CONTATO = {
 };
 const reais = (centavos: number) => (centavos / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
-export function criarApp({ banco, codigoInstalacao, whatsapp = null }: Opcoes) {
+export function criarApp({ banco, whatsapp = null }: Opcoes) {
   const { q, transacao } = banco;
   const app = new Hono<Env>().basePath('/api');
 
@@ -190,37 +190,20 @@ export function criarApp({ banco, codigoInstalacao, whatsapp = null }: Opcoes) {
   });
 
   /* ─── Entrada ─── */
-  const semConta = async () => (await q('SELECT 1 FROM users LIMIT 1')).length === 0;
   app.get('/auth/me', async (c) => {
     const u = await usuarioDaSessao(c);
-    return c.json({ usuario: u ? { nome: u.name, email: u.email } : null, precisaCriarConta: !u && (await semConta()), whatsappApi: !!whatsapp && !!u } satisfies T.Sessao);
-  });
-  app.post('/auth/setup', async (c) => {
-    await limitar(`setup:${ipDe(c)}`, 10, 15);
-    const d = await ler(c, T.PrimeiraConta);
-    // Sem o código, quem achasse o endereço primeiro ficaria com a conta.
-    if (!codigoInstalacao || !iguais(d.codigo, codigoInstalacao)) throw new Falha(403, 'Código de instalação incorreto.');
-    const fraca = senhaFraca(d.senha);
-    if (fraca) throw new Falha(400, fraca);
-    const hash = await criarHash(d.senha);
-    const [u] = await transacao(async (q) => {
-      await q('LOCK TABLE users IN EXCLUSIVE MODE');
-      return q('INSERT INTO users (name, email, password_hash) SELECT $1, $2, $3 WHERE NOT EXISTS (SELECT 1 FROM users) RETURNING id', [d.nome, d.email, hash]);
-    });
-    if (!u) throw new Falha(409, 'A conta já foi criada. Entre com o seu e-mail e senha.');
-    await abrirSessao(c, u.id);
-    return c.json({ ok: true }, 201);
+    return c.json({ usuario: u ? { nome: u.name, usuario: u.username } : null, whatsappApi: !!whatsapp && !!u } satisfies T.Sessao);
   });
   const HASH_VAZIO = criarHash(novoToken());
   app.post('/auth/login', async (c) => {
     const d = await ler(c, T.Entrar);
     await limitar(`login-ip:${ipDe(c)}`, 20, 15);
-    await limitar(`login:${d.email}:${ipDe(c)}`, 8, 15);
-    const [u] = await q<Usuario>('SELECT * FROM users WHERE email = $1', [d.email]);
-    // Confere sempre um hash, para o tempo de resposta não revelar se o e-mail existe.
+    await limitar(`login:${d.usuario}:${ipDe(c)}`, 8, 15);
+    const [u] = await q<Usuario>('SELECT * FROM users WHERE username = $1', [d.usuario]);
+    // Confere sempre um hash, para o tempo de resposta não revelar se o usuário existe.
     const certa = await conferirSenha(d.senha, u?.password_hash ?? (await HASH_VAZIO));
-    if (!u || !certa) throw new Falha(401, 'E-mail ou senha incorretos.');
-    await q('DELETE FROM rate_limits WHERE key = $1', [sha256(`login:${d.email}:${ipDe(c)}`)]);
+    if (!u || !certa) throw new Falha(401, 'Usuário ou senha incorretos.');
+    await q('DELETE FROM rate_limits WHERE key = $1', [sha256(`login:${d.usuario}:${ipDe(c)}`)]);
     await abrirSessao(c, u.id);
     return c.json({ ok: true });
   });

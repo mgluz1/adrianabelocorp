@@ -24,10 +24,17 @@ Variáveis do site, marcadas como secretas:
 | Variável | Uso |
 |---|---|
 | `DATABASE_URL` | Conexão do Neon com `-pooler` no endereço |
-| `CRM_SETUP_CODE` | Código longo e aleatório para criar a primeira conta |
 | `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TOKEN`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN` | Opcionais. Ligam a API oficial da Meta |
 
-Depois de publicar, abra `/crm`, crie a conta e remova `CRM_SETUP_CODE`.
+## Entrada
+
+A Adriana entra em `/crm` com usuário e senha. Não há cadastro pela internet: a conta é criada por comando, que também troca a senha esquecida e desconecta os aparelhos.
+
+```bash
+USUARIO=adriana NOME="Adriana" SENHA="senha-nova-aqui" DATABASE_URL="..." node apps/api/src/conta.ts
+```
+
+A senha precisa de 10 caracteres ou mais, com letra e número. Ela pode trocar a própria senha em Ajustes.
 
 ## Banco (Neon)
 
