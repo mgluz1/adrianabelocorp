@@ -1,28 +1,23 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Adriana Belocorp
+Landing page e simulador de planos programados, com React, TypeScript e Vite.
 
-# Run and deploy your AI Studio app
+## Desenvolvimento
+Requer Node 22.18+.
+```bash
+npm ci
+npm run dev
+npm test
+npm run lint
+npm run build
+```
 
-This contains everything you need to run your app locally.
+A aplicação é estática e não precisa de chave Gemini ou backend. No Netlify, o build usa `npm run build` e a pasta publicada é `dist`.
 
-View your app in AI Studio: https://ai.studio/apps/11616011-a4c6-48a4-9e7c-2116edc4bded
+## Simulador
+A aba **Simulação** (`#simulacao`) oferece 11 prazos, de 12 a 120 parcelas. O cálculo em `src/simulador/calc.ts` reproduz 22 valores dos exemplos de R$ 20 mil e R$ 25 mil. O total informado é apenas das parcelas.
 
-## Run Locally
+As entradas de referência de R$ 1.000 (crédito de R$ 20 mil) e R$ 1.200 (crédito de R$ 25 mil) são exemplos informados em 30/12/2026. Para outros créditos, a interface e o texto indicam "a confirmar". Não extrapolar valores de adesão. Validar as taxas, limites e entradas com a tabela comercial vigente antes de publicar.
 
-**Prerequisites:**  Node.js
+As mensagens do WhatsApp são pré-preenchidas conforme a seção da página ou o plano escolhido. Nenhuma mensagem é disparada automaticamente.
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-
-## Simulador de planos
-
-Aba **Simulação** no cabeçalho do site (endereço com `#simulacao`), aberta a qualquer visitante: escolhe-se o valor do plano (R$ 2 mil a R$ 100 mil, na barra ou digitando), vê-se a parcela e o total de 12x a 120x, escolhe-se um prazo e abre-se a conversa com a Adriana já preenchida, ou copia-se a simulação.
-
-- As taxas totais ficam em `src/simulador/calc.ts`. Foram inferidas das simulações de R$ 20 mil e R$ 25 mil e **precisam ser confirmadas com a tabela oficial**.
-- O total exibido não inclui a entrada.
-- Testes do cálculo e do texto copiado: `npm test` (Node 22.18 ou mais novo).
+Consulte [COPY-CONVERSAO.md](COPY-CONVERSAO.md) para as decisões de copy, hipóteses de teste e próximos passos.

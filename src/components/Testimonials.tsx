@@ -1,4 +1,4 @@
-import { depoimentos, videos } from '../content';
+import { depoimentos, videos, contatos } from '../content';
 import { VideoCard } from './VideoCard';
 
 export function Testimonials() {
@@ -6,9 +6,9 @@ export function Testimonials() {
     <section className="section testimonials" id="depoimentos" aria-labelledby="depoimentos-titulo">
       <div className="container">
         <header className="section-head">
-          <p className="eyebrow">Prova</p>
-          <h2 id="depoimentos-titulo">Depoimentos</h2>
-          <p className="section-lede">Vídeos e relatos publicados pela Adriana.</p>
+          <p className="eyebrow">Histórias reais</p>
+          <h2 id="depoimentos-titulo">Quem já passou por esse planejamento</h2>
+          <p className="section-lede">Conheça experiências compartilhadas por clientes. Cada plano e cada procedimento têm suas próprias condições.</p>
         </header>
 
         <div className="video-grid">
@@ -28,7 +28,11 @@ export function Testimonials() {
             </article>
           ))}
         </div>
+        <div className="section-cta">
+          <a href={contatos.depoimentos} className="btn btn-primary" target="_blank" rel="noreferrer">Conversar com a Adriana</a>
+        </div>
       </div>
     </section>
   );
 }
+

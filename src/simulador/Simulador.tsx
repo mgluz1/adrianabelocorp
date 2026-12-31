@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { WhatsAppIcon } from '../components/icons';
-import { formatarReais, parseValor, simular } from './calc.ts';
+import { entradaReferencia, formatarReais, parseValor, simular } from './calc.ts';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
 
 const MINIMO = 2_000;
@@ -10,7 +10,7 @@ const PASSO_BOTAO = 1_000;
 const limitar = (n: number) => Math.min(MAXIMO, Math.max(MINIMO, n));
 
 export function Simulador() {
-  const [valor, setValor] = useState(65_000);
+  const [valor, setValor] = useState(20_000);
   const [prazo, setPrazo] = useState(60);
   // Texto em digitação; null quando o campo só mostra o valor formatado.
   const [rascunho, setRascunho] = useState<string | null>(null);
@@ -18,6 +18,7 @@ export function Simulador() {
   const [avisoCopia, setAvisoCopia] = useState('');
 
   const opcoes = simular(valor);
+  const entrada = entradaReferencia(valor);
   const escolhida = opcoes.find((o) => o.prazo === prazo)!;
   const posicao = ((valor - MINIMO) / (MAXIMO - MINIMO)) * 100;
 
@@ -48,7 +49,7 @@ export function Simulador() {
   async function copiar() {
     try {
       await navigator.clipboard.writeText(textoSimulacao(valor, opcoes));
-      setAvisoCopia('Simulação copiada.');
+      setAvisoCopia('Simulação copiada. Confira os valores antes de compartilhar.');
     } catch {
       setAvisoCopia('Não foi possível copiar neste navegador.');
     }
@@ -58,7 +59,8 @@ export function Simulador() {
     <main className="sim-fundo">
       <section className="sim-cartao" aria-labelledby="sim-titulo">
         <div className="sim-ajuste">
-          <h1 id="sim-titulo">Simule o seu plano programado</h1>
+          <h1 id="sim-titulo">Compare os planos para sua cirurgia</h1>
+          <p className="sim-intro">Escolha o valor e compare as parcelas no boleto. Confira a entrada e as condições atualizadas com a Adriana.</p>
 
           <label className="sim-rotulo" htmlFor="sim-valor">Valor do plano</label>
           <div className="sim-valor-linha">
@@ -101,7 +103,16 @@ export function Simulador() {
             <span>R$ 100 mil</span>
           </div>
           <p className="sim-aviso" id="sim-aviso-valor" role="status">{avisoValor}</p>
+          <div className="sim-entrada" aria-live="polite">
+            <span>Entrada de referência</span>
+            <strong>{entrada === null ? 'A confirmar' : formatarReais(entrada)}</strong>
+            <p>{entrada === null
+              ? 'Ainda não temos o valor de entrada validado para este crédito. Solicite a confirmação com a Adriana.'
+              : 'Valor informado no exemplo de simulação. Confirme a entrada atual antes de contratar.'}</p>
+          </div>
         </div>
+
+
 
         <fieldset className="sim-prazos">
           <legend>Escolha em quantas vezes pagar</legend>
@@ -134,7 +145,7 @@ export function Simulador() {
           </p>
           <a className="sim-botao sim-botao-cheio" href={linkWhatsApp(valor, escolhida)} target="_blank" rel="noreferrer">
             <WhatsAppIcon />
-            Falar com a Adriana
+            Confirmar valores no WhatsApp
           </a>
         </div>
 
@@ -142,10 +153,11 @@ export function Simulador() {
           <button type="button" className="sim-botao" onClick={copiar}>Copiar simulação</button>
           <p className="sim-aviso" role="status">{avisoCopia}</p>
           <p className="sim-nota">
-            Estimativa sujeita a alterações e à confirmação no contrato. O total das parcelas não inclui a entrada.
+            Estimativa baseada nas simulações de referência. O total das parcelas não inclui a entrada. Confirme o custo total, a entrada, as taxas, a carência e as condições de liberação com a Adriana.
           </p>
         </div>
       </section>
     </main>
   );
 }
+

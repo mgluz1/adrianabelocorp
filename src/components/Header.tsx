@@ -1,4 +1,4 @@
-import { navItems, WHATSAPP_URL } from '../content';
+import { navItems, contatos } from '../content';
 import { WhatsAppIcon } from './icons';
 
 export type Aba = 'site' | 'simulacao';
@@ -24,7 +24,7 @@ export function Header({ aba }: { aba: Aba }) {
           ))}
         </nav>
 
-        <a href={WHATSAPP_URL} className="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
+        <a href={contatos.simulacao} className="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
           <WhatsAppIcon className="btn-icon" />
           WhatsApp
         </a>
@@ -42,3 +42,4 @@ export function Header({ aba }: { aba: Aba }) {
     </header>
   );
 }
+
