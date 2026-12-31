@@ -19,3 +19,13 @@ test('abre a conversa com a Adriana já com o plano e o prazo escolhidos', () =>
   const mensagem = url.searchParams.get('text')!.replace(/\u00a0/g, ' ');
   assert.match(mensagem, /R\$ 65\.000,00 em 60x de R\$ 1\.603,00/);
 });
+
+
+test('inclui entrada de referência sem apresentá-la como definitiva', () => {
+  const t = textoSimulacao(25000, simular(25000)).replace(/\u00a0/g, ' ');
+  assert.match(t, /Entrada de referência: R\$ 1\.200,00 \(sujeita à confirmação\)/);
+  const desconhecida = textoSimulacao(30000, simular(30000));
+  assert.match(desconhecida, /Entrada de referência: a confirmar com a Adriana/);
+  const url = new URL(linkWhatsApp(20000, simular(20000)[0]));
+  assert.match(url.searchParams.get('text')!.replace(/\u00a0/g, ' '), /Entrada de referência: R\$ 1\.000,00/);
+});

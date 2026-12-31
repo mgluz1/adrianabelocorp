@@ -1,8 +1,10 @@
 # PLAN: landing da Adriana Belocorp
 
 - Modo: site oficial, já no ar.
-- Fase atual: 2 (conceito e três direções). Aguardando a escolha do Miguel.
-- Nada desta fase foi aplicado ao site nem publicado.
+- Decisão do Miguel (31/12/2026): as três direções abaixo foram recusadas. Manter a identidade atual e melhorar só hero, footer, botões e animações.
+- Feito no branch de trabalho: hero com mini simulação, footer em colunas, botões novos e movimento por seção, com CSS e IntersectionObserver (sem biblioteca).
+- A copy em uso é a do PR 2 (ver COPY-CONVERSAO.md). A copy proposta neste arquivo não foi aplicada.
+- Não publicado.
 
 ## Conceito
 - Ideia central: o plano dá data à cirurgia.

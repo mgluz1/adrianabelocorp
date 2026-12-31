@@ -501,8 +501,9 @@ a {
   align-items: center;
 }
 
+/* Título e texto mais longos: um degrau abaixo para caber na primeira tela. */
 .hero h1 {
-  font-size: clamp(2.5rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.5rem, 4.7vw, 4.1rem);
   line-height: 1.02;
   letter-spacing: -0.03em;
 }
@@ -648,6 +649,22 @@ a {
   color: var(--muted);
   font: 400 0.9375rem var(--font-body);
   letter-spacing: 0;
+}
+
+.hero-note {
+  max-width: 52ch;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  animation: chegar 0.7s var(--ease) 0.7s both;
+}
+
+.mini-nota {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
 }
 
 .mini .link-seta {
@@ -815,6 +832,10 @@ a {
 
 /* ─── Clarify ─── */
 .clarify {
+  background: var(--bg);
+}
+
+.section.clarify .card {
   background: var(--surface);
 }
 
@@ -868,7 +889,7 @@ a {
 
 /* ─── Procedures ─── */
 .procedures {
-  background: var(--bg);
+  background: var(--surface);
 }
 
 .procedure-list {
@@ -884,7 +905,7 @@ a {
   padding: 12px 20px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: var(--surface);
+  background: var(--bg);
   color: var(--text);
   font-size: 0.975rem;
 }

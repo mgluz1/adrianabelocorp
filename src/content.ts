@@ -4,9 +4,20 @@
 export const WHATSAPP_URL = 'https://wa.me/556281224726';
 export const INSTAGRAM_URL = 'https://www.instagram.com/adrianalhuz/';
 
+// Cada mensagem explicita o motivo do contato sem enviar dados automaticamente.
+export const whatsappContato = (mensagem: string) =>
+  `${WHATSAPP_URL}?text=${encodeURIComponent(mensagem)}`;
+
+export const contatos = {
+  simulacao: whatsappContato('Olá, Adriana! Vim pelo site e gostaria de receber uma simulação personalizada.'),
+  etapas: whatsappContato('Olá, Adriana! Vim pelo site e quero entender os prazos e as etapas do plano.'),
+  duvidas: whatsappContato('Olá, Adriana! Li as dúvidas frequentes no seu site e gostaria de esclarecer algumas condições.'),
+  depoimentos: whatsappContato('Olá, Adriana! Vi os relatos no seu site e gostaria de conhecer os planos.'),
+};
+
 export const heroTitulo = [
-  { texto: 'Sua cirurgia plástica no boleto,', destaque: false },
-  { texto: 'no seu tempo.', destaque: true },
+  { texto: 'Planeje sua cirurgia plástica', destaque: false },
+  { texto: 'em até 120x no boleto.', destaque: true },
 ];
 
 export const navItems = [
@@ -16,27 +27,27 @@ export const navItems = [
 ];
 
 export const trustItems = [
-  { value: '12 anos', label: 'de experiência na área de vendas' },
+  { value: '12 anos', label: 'de experiência em vendas' },
   { value: '9 anos', label: 'atuando na Belocorp' },
   { value: '4.000+', label: 'mulheres atendidas' },
 ];
 
 export const passos = [
   {
-    titulo: 'Atendimento personalizado',
-    desc: 'Você me conta qual é o seu sonho e eu analiso o seu caso individualmente, sem julgamentos.',
+    titulo: 'Vamos conversar sobre o seu plano',
+    desc: 'Me conte o que você já sabe sobre o procedimento e qual valor pretende planejar. Vou te orientar sobre as opções disponíveis.',
   },
   {
-    titulo: 'O plano ideal',
-    desc: 'Apresento as opções de parcelamento no boleto, considerando o seu orçamento.',
+    titulo: 'Compare os valores',
+    desc: 'Você recebe opções de entrada, parcelas no boleto, custo total e prazos para avaliar com calma o que faz sentido no seu orçamento.',
   },
   {
-    titulo: 'Início do pagamento',
-    desc: 'Você começa a pagar o seu plano conhecendo os prazos e as carências descritos nas condições.',
+    titulo: 'Decida com clareza',
+    desc: 'Se decidir contratar, confira as taxas, as regras de cancelamento e as condições de liberação antes de assinar e iniciar os pagamentos.',
   },
   {
-    titulo: 'A realização',
-    desc: 'Cumpridas as condições do plano, você segue para o procedimento com os profissionais da rede disponível.',
+    titulo: 'Acompanhe seu planejamento',
+    desc: 'Ao cumprir as condições contratuais, você pode solicitar a liberação do plano. A realização da cirurgia depende também da avaliação médica.',
   },
 ];
 
@@ -45,14 +56,14 @@ export const esclarecer = [
     titulo: 'Opções de pagamento',
     itens: [
       'Pagamento programado no boleto bancário.',
-      'As parcelas não utilizam o limite do cartão de crédito.',
-      'Peça o custo total do plano para comparar com outras formas de pagamento.',
+      'O pagamento por boleto não compromete o limite do cartão.',
+      'Confira o valor da entrada, as taxas e o custo total antes de contratar.',
     ],
   },
   {
     titulo: 'Prazos e regras',
     itens: [
-      'O procedimento é liberado após a carência ou o pagamento de um percentual, geralmente 50%.',
+      'A liberação depende das condições do contrato, incluindo carência mínima e parcelas exigidas para o prazo escolhido.',
       'Confirme prazos, médicos e cidades disponíveis para o seu caso.',
       'Revise as regras por escrito antes de contratar.',
     ],
@@ -61,7 +72,7 @@ export const esclarecer = [
     titulo: 'Acompanhamento',
     itens: [
       'Atendimento personalizado do início ao fim do processo.',
-      'A Adriana é o seu ponto de contato durante o planejamento.',
+      'Você conversa diretamente com a Adriana, que acompanha as etapas do planejamento.',
       'Tire dúvidas no seu ritmo, pelo WhatsApp.',
     ],
   },
@@ -88,21 +99,21 @@ export const videos = [
     src: '/video1-web.mp4',
     poster: '/posters/video1.jpg',
     titulo: 'Atendimento com a Adriana',
-    legenda: 'Gravação de atendimento com documentos do plano.',
+    legenda: 'Um registro do atendimento e da orientação sobre o plano.',
   },
   {
     id: 'video2',
     src: '/video2-web.mp4',
     poster: '/posters/video2.jpg',
     titulo: 'Mensagem de gratidão',
-    legenda: 'Gravação em hospital, com agradecimento.',
+    legenda: 'Um relato de gratidão compartilhado por uma cliente.',
   },
   {
     id: 'video3',
     src: '/video3-web.mp4',
     poster: '/posters/video3.jpg',
     titulo: 'Agradecimento à Adriana',
-    legenda: 'Mensagem de agradecimento e parabéns dirigida à Adriana.',
+    legenda: 'Uma mensagem de carinho pelo atendimento recebido.',
   },
 ];
 
@@ -119,15 +130,35 @@ export const depoimentos = [
 
 export const faqItems = [
   {
+    pergunta: 'Preciso ter o valor inteiro da cirurgia à vista?',
+    resposta: 'Os planos programados permitem organizar o pagamento em parcelas no boleto. Você pode comparar os prazos no simulador e conversar comigo para confirmar a entrada e as condições disponíveis.',
+  },
+  {
+    pergunta: 'Quanto vou pagar de entrada e taxas?',
+    resposta: 'O valor depende da modalidade e do crédito escolhido. Na simulação personalizada, eu apresento o valor de entrada, as parcelas, as taxas aplicáveis e o custo total para você conferir antes de contratar.',
+  },
+  {
+    pergunta: 'Posso antecipar parcelas?',
+    resposta: 'A possibilidade de antecipação e seu efeito sobre o prazo de liberação dependem do contrato. Mesmo antecipando, pode haver uma carência mínima. Vamos conferir essas regras juntas.',
+  },
+  {
+    pergunta: 'O que acontece se eu precisar cancelar ou mudar o plano?',
+    resposta: 'As condições de cancelamento, eventual devolução de valores e alteração do plano dependem do contrato. Peça essas regras por escrito antes de decidir.',
+  },
+  {
+    pergunta: 'O plano inclui médico, hospital e anestesia?',
+    resposta: 'O que está previsto no orçamento depende do procedimento, dos profissionais e da modalidade contratada. É importante conferir os itens incluídos e os custos adicionais com a equipe responsável.',
+  },
+  {
     pergunta: 'Isso é um consórcio?',
     resposta: 'Não. É um plano programado específico para cirurgia plástica, com regras claras de carência e liberação, focado em planejamento e previsibilidade.',
   },
   {
     pergunta: 'Posso operar imediatamente?',
-    resposta: 'O plano exige o cumprimento de uma carência ou o pagamento de um percentual (geralmente 50%) para a liberação do procedimento. As condições são explicadas na consultoria, caso a caso.',
+    resposta: 'A liberação depende da modalidade contratada. Há planos que exigem carência mínima e o pagamento de uma quantidade de parcelas. Eu explico os prazos e requisitos da opção que você está avaliando.',
   },
   {
-    pergunta: 'Quem está com nome sujo pode contratar?',
+    pergunta: 'Quem tem restrição no CPF pode contratar?',
     resposta: 'Cada caso é analisado individualmente. Na conversa, verificamos o seu perfil e quais opções estão disponíveis para você.',
   },
   {
@@ -141,7 +172,7 @@ export const faqItems = [
 ];
 
 export const sobreParagrafos = [
-  'Com 12 anos de experiência na área de vendas e há 9 anos atuando especificamente na Belocorp, minha missão é pegar na sua mão e mostrar que a sua cirurgia plástica é possível.',
-  'Já atendi mais de 4.000 mulheres e ajudei centenas delas a avançarem rumo à realização desse sonho. Eu entendo as suas dúvidas, os seus medos e a sua ansiedade.',
-  'Por isso, meu atendimento não é apenas uma venda. É uma consultoria personalizada para encontrar o caminho financeiro mais seguro para você. As regras do plano estão descritas em contrato, e eu explico cada uma delas antes da sua decisão.',
+  'Sou a Adriana. Trabalho com vendas há 12 anos e, há 9 anos na Belocorp, ajudo mulheres a entender as opções de planejamento para uma cirurgia plástica.',
+  'Já atendi mais de 4 mil mulheres. Sei que cada pessoa tem um orçamento, um momento de vida e dúvidas diferentes. Por isso, gosto de conversar e explicar tudo com calma.',
+  'Meu compromisso é ajudar você a conhecer os valores, os prazos e as regras do plano para tomar sua decisão com tranquilidade. Pode conversar comigo, sem pressão para contratar.',
 ];

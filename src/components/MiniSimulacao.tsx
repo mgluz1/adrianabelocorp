@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { formatarReais, simular } from '../simulador/calc';
+import { entradaReferencia, formatarReais, simular } from '../simulador/calc';
 
 const VALOR = 20_000;
 const PRAZOS = [36, 60, 120];
 const opcoes = simular(VALOR).filter((o) => PRAZOS.includes(o.prazo));
+const ENTRADA = entradaReferencia(VALOR);
 const semCentavos = (v: number) => formatarReais(v).replace(/,00$/, '');
 
 // Conta do número atual até o novo; com movimento reduzido, troca direto.
@@ -56,6 +57,7 @@ export function MiniSimulacao() {
       <p className="visually-hidden" role="status">
         {opcao.prazo} parcelas de {semCentavos(opcao.parcela)}
       </p>
+      {ENTRADA !== null && <p className="mini-nota">Entrada de referência: {semCentavos(ENTRADA)}, a confirmar</p>}
       <a href="#simulacao" className="link-seta">
         Simular outro valor
       </a>

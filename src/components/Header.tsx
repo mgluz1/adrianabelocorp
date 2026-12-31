@@ -1,4 +1,4 @@
-import { navItems, WHATSAPP_URL } from '../content';
+import { navItems, contatos } from '../content';
 import { WhatsAppIcon } from './icons';
 
 export type Aba = 'site' | 'simulacao';
@@ -13,7 +13,7 @@ export function Header({ aba }: { aba: Aba }) {
     <header className="site-header">
       <div className="container header-inner">
         <a href="#topo" className="brand" aria-label="Adriana Belocorp, voltar ao início">
-          <img src="/logo-640.webp" alt="Adriana Belocorp - Planos Programados" width={640} height={427} className="brand-logo" />
+          <img src="/logo-336.webp" alt="Adriana Belocorp - Planos Programados" width={336} height={224} fetchPriority="high" className="brand-logo" />
         </a>
 
         <nav className="header-abas" aria-label="Site ou simulação">
@@ -24,7 +24,7 @@ export function Header({ aba }: { aba: Aba }) {
           ))}
         </nav>
 
-        <a href={WHATSAPP_URL} className="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
+        <a href={contatos.simulacao} className="btn btn-primary btn-sm" target="_blank" rel="noreferrer">
           <WhatsAppIcon className="btn-icon" />
           WhatsApp
         </a>

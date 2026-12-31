@@ -6,8 +6,8 @@ export function About() {
       <div className="container about-grid">
         <div className="about-head" data-rv>
           <p className="eyebrow">Sobre</p>
-          <h2 id="sobre-titulo">Muito prazer, eu sou Adriana Belocorp.</h2>
-          <p className="about-role">Especialista em Planos Programados para Cirurgia Plástica</p>
+          <h2 id="sobre-titulo">Oi, eu sou a Adriana. Vamos conversar?</h2>
+          <p className="about-role">Consultora Belocorp de planos programados para cirurgia plástica</p>
         </div>
 
         <div className="about-body" data-rv>

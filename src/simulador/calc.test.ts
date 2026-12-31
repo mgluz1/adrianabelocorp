@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { parseValor, simular } from './calc.ts';
+import { entradaReferencia, parseValor, simular } from './calc.ts';
 
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
 
@@ -48,4 +48,13 @@ test('texto vazio ou sem número não vira valor', () => {
 
 test('rejeita texto ambíguo em vez de adivinhar um valor', () => {
   for (const t of ['25,000,00', '-500', '25 mil', '1,2.3']) assert.equal(parseValor(t), null, t);
+});
+
+
+test('entradas de referência são recuperadas somente para valores conhecidos', () => {
+  assert.equal(entradaReferencia(20000), 1000);
+  assert.equal(entradaReferencia(25000), 1200);
+  for (const valor of [19999, 21000, 25001, 65000, Number.NaN]) {
+    assert.equal(entradaReferencia(valor), null);
+  }
 });

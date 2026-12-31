@@ -6,7 +6,7 @@ export function Clarify() {
       <div className="container">
         <header className="section-head" data-rv>
           <p className="eyebrow">Antes de decidir</p>
-          <h2 id="esclarecer-titulo">O que esclarecer na conversa</h2>
+          <h2 id="esclarecer-titulo">O que você precisa saber antes de contratar</h2>
         </header>
 
         <div className="clarify-grid" data-rv>

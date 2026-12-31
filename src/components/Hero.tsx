@@ -1,5 +1,5 @@
 import { Fragment, type CSSProperties } from 'react';
-import { heroTitulo, WHATSAPP_URL } from '../content';
+import { contatos, heroTitulo } from '../content';
 import { MiniSimulacao } from './MiniSimulacao';
 import { WhatsAppIcon } from './icons';
 
@@ -27,18 +27,20 @@ export function Hero() {
             ))}
           </h1>
           <p className="hero-lede">
-            Divida em 12 a 120 parcelas e entenda cada regra do plano antes de assinar. Quem explica é a Adriana, direto no WhatsApp.
+            Quer começar a organizar o pagamento da sua cirurgia? Com os planos programados da Belocorp, você pode comparar as parcelas e conversar diretamente comigo sobre entrada, prazos e condições.
           </p>
 
           <div className="hero-actions">
-            <a href={WHATSAPP_URL} className="btn btn-primary" target="_blank" rel="noreferrer">
+            <a href={contatos.simulacao} className="btn btn-primary" target="_blank" rel="noreferrer">
               <WhatsAppIcon className="btn-icon" />
-              Conversar com a Adriana
+              Quero minha simulação
             </a>
-            <a href="#como-funciona" className="btn btn-ghost">
-              Como funciona o plano
+            <a href="#simulacao" className="btn btn-ghost">
+              Ver opções de parcelas
             </a>
           </div>
+
+          <p className="hero-note">Atendimento com Adriana, há 9 anos na Belocorp. Valores e prazos sujeitos às condições do plano.</p>
         </div>
 
         <div className="hero-media">

@@ -1,4 +1,4 @@
-import { passos, WHATSAPP_URL } from '../content';
+import { contatos, passos } from '../content';
 import { WhatsAppIcon } from './icons';
 
 // O "fio de planejamento": uma linha que se desenha uma vez e conecta as etapas.
@@ -8,8 +8,8 @@ export function Process() {
       <div className="container">
         <header className="section-head" data-rv>
           <p className="eyebrow">Passo a passo</p>
-          <h2>Como funciona o Plano Programado?</h2>
-          <p className="section-lede">Um percurso em quatro etapas, com as condições explicadas em cada uma.</p>
+          <h2>Do primeiro contato ao planejamento da cirurgia</h2>
+          <p className="section-lede">O Plano Programado Belocorp permite organizar o pagamento no boleto. Veja as etapas antes de tomar sua decisão.</p>
         </header>
 
         <div className="steps" data-rv>
@@ -31,9 +31,9 @@ export function Process() {
         </div>
 
         <div className="section-cta">
-          <a href={WHATSAPP_URL} className="btn btn-primary" target="_blank" rel="noreferrer" aria-label="Conversar com a Adriana sobre as etapas pelo WhatsApp">
+          <a href={contatos.etapas} className="btn btn-primary" target="_blank" rel="noreferrer">
             <WhatsAppIcon className="btn-icon" />
-            Conversar sobre as etapas
+            Entender meu planejamento
           </a>
           <a href="#simulacao" className="btn btn-ghost">
             Simular as parcelas

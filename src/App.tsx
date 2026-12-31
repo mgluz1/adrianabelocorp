@@ -50,10 +50,10 @@ export default function App() {
             <Hero />
             <Trust />
             <Process />
-            <Clarify />
-            <Procedures />
             <Testimonials />
             <About />
+            <Procedures />
+            <Clarify />
             <Faq />
             <Closing />
           </main>

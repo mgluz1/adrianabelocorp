@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { WHATSAPP_URL } from '../content';
+import { contatos } from '../content';
 import { WhatsAppIcon } from './icons';
 
 // Some enquanto o botão do topo, o convite final ou o rodapé estão na tela: ali já há um WhatsApp.
@@ -24,7 +24,7 @@ export function FloatingWhatsApp() {
   }, []);
 
   return (
-    <a href={WHATSAPP_URL} className="float-whatsapp" data-oculto={oculto || undefined} inert={oculto} target="_blank" rel="noreferrer" aria-label="Falar com a Adriana no WhatsApp">
+    <a href={contatos.simulacao} className="float-whatsapp" data-oculto={oculto || undefined} inert={oculto} target="_blank" rel="noreferrer" aria-label="Falar com a Adriana no WhatsApp">
       <WhatsAppIcon />
     </a>
   );

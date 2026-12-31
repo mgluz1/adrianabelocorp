@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { faqItems, WHATSAPP_URL } from '../content';
+import { faqItems, contatos } from '../content';
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -9,9 +9,9 @@ export function Faq() {
       <div className="container faq-layout">
         <div className="faq-intro" data-rv>
           <p className="eyebrow">Dúvidas</p>
-          <h2 id="faq-titulo">Dúvidas frequentes</h2>
-          <p className="section-lede">Respostas curtas para as perguntas mais comuns. Cada caso é analisado na conversa.</p>
-          <a href={WHATSAPP_URL} className="btn btn-primary" target="_blank" rel="noreferrer">
+          <h2 id="faq-titulo">Ainda tem dúvidas sobre o plano?</h2>
+          <p className="section-lede">Separei as dúvidas que podem surgir antes de contratar. Se quiser, conversamos sobre o seu caso pelo WhatsApp.</p>
+          <a href={contatos.duvidas} className="btn btn-primary" target="_blank" rel="noreferrer">
             Tirar outra dúvida pelo WhatsApp
           </a>
         </div>

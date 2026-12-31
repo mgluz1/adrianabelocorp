@@ -1,4 +1,4 @@
-import { INSTAGRAM_URL, navItems, WHATSAPP_URL } from '../content';
+import { contatos, INSTAGRAM_URL, navItems } from '../content';
 import { Curvas } from './Curvas';
 import { InstagramIcon, WhatsAppIcon } from './icons';
 
@@ -7,12 +7,12 @@ export function Closing() {
     <section className="closing" aria-labelledby="convite-titulo" data-rv>
       <Curvas className="closing-curvas" />
       <div className="container closing-inner">
-        <h2 id="convite-titulo">Tire suas dúvidas com a Adriana antes de decidir.</h2>
+        <h2 id="convite-titulo">Vamos dar o primeiro passo no seu planejamento?</h2>
         <div className="closing-acao">
-          <p>Conte qual cirurgia você quer fazer. Ela explica as parcelas, os prazos e as condições para o seu caso.</p>
-          <a href={WHATSAPP_URL} className="btn btn-light" target="_blank" rel="noreferrer">
+          <p>Me conte qual valor você pretende planejar. Vou te apresentar as opções de entrada, parcelas e prazos para que você possa avaliar tudo com calma.</p>
+          <a href={contatos.simulacao} className="btn btn-light" target="_blank" rel="noreferrer">
             <WhatsAppIcon className="btn-icon" />
-            Conversar com a Adriana
+            Quero minha simulação
           </a>
         </div>
       </div>
@@ -43,7 +43,7 @@ export function Footer() {
           </nav>
           <ul className="footer-contato">
             <li>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+              <a href={contatos.simulacao} target="_blank" rel="noreferrer">
                 <WhatsAppIcon />
                 WhatsApp
               </a>
@@ -57,7 +57,7 @@ export function Footer() {
           </ul>
         </div>
         <div className="footer-legal">
-          <p>A empresa atua com plano programado e orientação no processo, não sendo clínica ou hospital.</p>
+          <p>A Belocorp atua na intermediação financeira por meio de planos programados e não é clínica nem hospital. Procedimentos e indicações são responsabilidade dos profissionais de saúde.</p>
           <p>&copy; 2026 Todos os direitos reservados.</p>
         </div>
       </div>
