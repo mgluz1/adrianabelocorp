@@ -1,14 +1,8 @@
 import { useState, type CSSProperties } from 'react';
 import { WhatsAppIcon } from '../components/icons';
-import { entradaReferencia, formatarReais, parseValor, simular } from '@adriana/simulator';
+import { PLANO_MAXIMO as MAXIMO, PLANO_MINIMO as MINIMO, PLANO_PASSO as PASSO, arredondarPlano, entradaReferencia, formatarReais, parseValor, planoValido, simular } from '@adriana/simulator';
 import { PedirContato } from './PedirContato.tsx';
 import { linkWhatsApp, textoSimulacao } from './texto.ts';
-
-const MINIMO = 2_000;
-const MAXIMO = 100_000;
-const PASSO_BOTAO = 1_000;
-
-const limitar = (n: number) => Math.min(MAXIMO, Math.max(MINIMO, n));
 
 export function Simulador() {
   const [valor, setValor] = useState(20_000);
@@ -24,7 +18,7 @@ export function Simulador() {
   const posicao = ((valor - MINIMO) / (MAXIMO - MINIMO)) * 100;
 
   function mudarValor(novo: number) {
-    setValor(limitar(novo));
+    setValor(arredondarPlano(novo));
     setAvisoValor('');
     setAvisoCopia('');
   }
@@ -32,7 +26,7 @@ export function Simulador() {
   function digitar(texto: string) {
     setRascunho(texto);
     const n = parseValor(texto);
-    if (n !== null && n === limitar(n)) mudarValor(n);
+    if (n !== null && planoValido(n)) mudarValor(n);
   }
 
   function terminarDigitacao() {
@@ -44,7 +38,8 @@ export function Simulador() {
       return;
     }
     mudarValor(n);
-    if (n !== limitar(n)) setAvisoValor('A simulação vai de R$ 2 mil a R$ 100 mil.');
+    if (n < MINIMO || n > MAXIMO) setAvisoValor('A simulação vai de R$ 5 mil a R$ 100 mil.');
+    else if (!planoValido(n)) setAvisoValor(`Os planos vão de 5 em 5 mil. Ajustamos para ${formatarReais(arredondarPlano(n))}.`);
   }
 
   async function copiar() {
@@ -78,10 +73,10 @@ export function Simulador() {
               onBlur={terminarDigitacao}
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             />
-            <button type="button" className="sim-passo" aria-label="Diminuir R$ 1.000" disabled={valor <= MINIMO} onClick={() => mudarValor(valor - PASSO_BOTAO)}>
+            <button type="button" className="sim-passo" aria-label="Diminuir R$ 5.000" disabled={valor <= MINIMO} onClick={() => mudarValor(valor - PASSO)}>
               −
             </button>
-            <button type="button" className="sim-passo" aria-label="Aumentar R$ 1.000" disabled={valor >= MAXIMO} onClick={() => mudarValor(valor + PASSO_BOTAO)}>
+            <button type="button" className="sim-passo" aria-label="Aumentar R$ 5.000" disabled={valor >= MAXIMO} onClick={() => mudarValor(valor + PASSO)}>
               +
             </button>
           </div>
@@ -94,12 +89,12 @@ export function Simulador() {
             aria-valuetext={formatarReais(valor)}
             min={MINIMO}
             max={MAXIMO}
-            step={500}
+            step={PASSO}
             value={valor}
             onChange={(e) => mudarValor(Number(e.target.value))}
           />
           <div className="sim-escala" aria-hidden="true">
-            <span>R$ 2 mil</span>
+            <span>R$ 5 mil</span>
             <span>R$ 50 mil</span>
             <span>R$ 100 mil</span>
           </div>

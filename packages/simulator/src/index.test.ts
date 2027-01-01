@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { entradaReferencia, parseValor, simular } from './index.ts';
+import { arredondarPlano, entradaReferencia, parseValor, planoValido, simular } from './index.ts';
 
 const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];
 
@@ -26,6 +26,16 @@ test('meio real arredonda para cima, mesmo com centavos no valor', () => {
 
 test('valor zero, negativo ou inválido não gera opções', () => {
   for (const v of [0, -5, Number.NaN, Number.POSITIVE_INFINITY]) assert.deepEqual(simular(v), []);
+});
+
+test('o plano só aceita valores redondos, de 5 em 5 mil', () => {
+  for (const v of [5000, 20000, 25000, 100000]) assert.equal(planoValido(v), true, String(v));
+  for (const v of [0, 2000, 20500, 21000, 20000.5, 105000, Number.NaN]) assert.equal(planoValido(v), false, String(v));
+});
+
+test('valor quebrado vai para o redondo mais próximo, dentro dos limites', () => {
+  const casos = [[20500, 20000], [22499, 20000], [22500, 25000], [24000, 25000], [25000, 25000], [300, 5000], [500000, 100000]];
+  for (const [de, para] of casos) assert.equal(arredondarPlano(de), para, String(de));
 });
 
 test('lê valores digitados no formato brasileiro', () => {

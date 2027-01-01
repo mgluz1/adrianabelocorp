@@ -25,6 +25,7 @@ export const nomeDaOrigem = (id: string) => ORIGENS.find((o) => o.id === id)?.no
 export const MOTIVOS_DE_PERDA = ['Parcela acima do orçamento', 'Prazo de liberação', 'Fechou com outra empresa', 'Desistiu da cirurgia', 'Não respondeu', 'Outro'] as const;
 
 /** Faixa do plano: R$ 2 mil a R$ 100 mil, em centavos. */
+// Limites do que o cadastro e o contrato aceitam. O simulador e a proposta usam os de @adriana/simulator.
 export const PLANO_MIN = 200_000;
 export const PLANO_MAX = 10_000_000;
 export const PRAZOS = [12, 18, 24, 36, 48, 60, 72, 84, 96, 108, 120];

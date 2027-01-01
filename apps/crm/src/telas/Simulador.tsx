@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import type { Contato } from '@adriana/types';
-import { PLANO_MAX, PLANO_MIN } from '@adriana/types';
-import { entradaReferencia, simular } from '@adriana/simulator';
+import { entradaReferencia, planoValido, simular } from '@adriana/simulator';
 import { Botao, Campo } from '@adriana/ui';
 import { avisar } from '../api';
-import { lerCentavos, reais } from '../formato';
+import { DICA_PLANO, lerCentavos, reais, redondo } from '../formato';
 import { Cabecalho, EscolherContato, FormProposta } from '../pecas';
 
 export function Simulador() {
@@ -14,7 +13,7 @@ export function Simulador() {
   const [contato, setContato] = useState<Contato | null>(null);
   let valor: number | null = null;
   try { valor = lerCentavos(texto); } catch { /* ainda digitando */ }
-  const valido = valor !== null && valor >= PLANO_MIN && valor <= PLANO_MAX;
+  const valido = valor !== null && planoValido(valor / 100);
   const opcoes = valido ? simular(valor! / 100) : [];
   const entrada = valido ? entradaReferencia(valor! / 100) : null;
   async function copiar() {
@@ -28,7 +27,7 @@ export function Simulador() {
       <Cabecalho titulo="Simulador" sub="As mesmas parcelas do site. Escolha o prazo e transforme em proposta." />
       <section className="simulador">
         <div>
-          <Campo rotulo="Valor do plano" dica={valido ? undefined : 'De R$ 2 mil a R$ 100 mil.'}><input className="ui-entrada grande" inputMode="decimal" value={texto} onChange={(e) => setTexto(e.target.value)} /></Campo>
+          <Campo rotulo="Valor do plano" dica={DICA_PLANO}><input className="ui-entrada grande" inputMode="decimal" value={texto} onChange={(e) => setTexto(e.target.value)} onBlur={() => setTexto(redondo(texto))} /></Campo>
           <div className="fichas" role="group" aria-label="Valores comuns">{['10.000', '15.000', '20.000', '25.000', '30.000'].map((v) => <button key={v} type="button" aria-pressed={texto === v} onClick={() => setTexto(v)}>R$ {v}</button>)}</div>
           <p className="entrada-ref">Entrada: <strong>{entrada === null ? 'a confirmar' : `${reais(entrada * 100)} (referência)`}</strong></p>
           <div className="acoes"><Botao disabled={!valido} onClick={() => setEscolher(true)}>Criar proposta em {prazo}x</Botao><Botao tom="linha" disabled={!valido} onClick={copiar}>Copiar parcelas</Botao></div>

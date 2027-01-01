@@ -123,6 +123,14 @@ test('CRM', { skip: pular }, async (t) => {
     assert.equal((await ficha(c.id)).atividades.filter((a: any) => a.tipo === 'sistema').length, 2);
   });
 
+  await t.test('proposta recusa valor quebrado', async () => {
+    const id = await novoContato('Valor Quebrado');
+    const r = await api('POST', '/proposals', proposta(id, { valorCentavos: 2_050_000 }));
+    assert.equal(r.status, 400);
+    assert.match(r.corpo.erro, /5 em 5 mil/);
+    assert.equal((await api('POST', '/proposals', proposta(id, { valorCentavos: 2_500_000 }))).status, 201);
+  });
+
   await t.test('robô que preenche o campo invisível não vira lead', async () => {
     assert.equal((await api('POST', '/public/leads', { nome: 'Robo Bot', telefone: '62 99999-0000', aceite: true, empresa: 'spam' })).status, 201);
     assert.equal((await api('GET', '/contacts?busca=Robo')).corpo.length, 0);

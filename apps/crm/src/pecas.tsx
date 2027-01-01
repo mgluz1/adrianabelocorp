@@ -1,10 +1,10 @@
 // Peças usadas em mais de uma tela.
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ETAPAS, MOTIVOS_DE_PERDA, ORIGENS, PRAZOS, formatarTelefone, nomeDaEtapa, preencherModelo, type Ajustes, type Contato, type Contrato, type Etapa, type Proposta, type Tarefa } from '@adriana/types';
-import { entradaReferencia, simular } from '@adriana/simulator';
+import { entradaReferencia, planoValido, simular } from '@adriana/simulator';
 import { Botao, Campo, Icone, Janela, WhatsAppIcon } from '@adriana/ui';
 import { api, avisar, ErroApi, useAcao, useDados } from './api';
-import { daquiA, dia, diaLocal, horaLocal, lerCentavos, lerPercentual, linkWhats, paraCampo, reais, rotuloDoDia } from './formato';
+import { DICA_PLANO, daquiA, dia, diaLocal, horaLocal, lerCentavos, lerPercentual, linkWhats, paraCampo, reais, redondo, rotuloDoDia } from './formato';
 
 export function Cabecalho({ titulo, sub, children }: { titulo: string; sub?: ReactNode; children?: ReactNode }) {
   return (
@@ -259,7 +259,7 @@ export function FormProposta({ contato, proposta, inicial, aoFechar, aoSalvar }:
   const [ocupado, executar] = useAcao();
   let centavos: number | null = null;
   try { centavos = lerCentavos(valor); } catch { /* ainda digitando */ }
-  const parcela = centavos ? simular(centavos / 100).find((o) => o.prazo === prazo)?.parcela : undefined;
+  const parcela = centavos && planoValido(centavos / 100) ? simular(centavos / 100).find((o) => o.prazo === prazo)?.parcela : undefined;
   const referencia = centavos ? entradaReferencia(centavos / 100) : null;
   return (
     <Janela titulo={proposta ? `Editar proposta nº ${proposta.numero}` : `Proposta para ${contato.nome.split(' ')[0]}`} aoFechar={aoFechar}>
@@ -273,9 +273,9 @@ export function FormProposta({ contato, proposta, inicial, aoFechar, aoSalvar }:
           }, proposta ? 'Rascunho atualizado.' : 'Rascunho criado. Confira e libere o envio.');
           if (ok) aoSalvar();
         }}>
-          <Campo rotulo="Valor do plano"><input className="ui-entrada" inputMode="decimal" required value={valor} onChange={(e) => setValor(e.target.value)} /></Campo>
+          <Campo rotulo="Valor do plano" dica={DICA_PLANO}><input className="ui-entrada" inputMode="decimal" required value={valor} onChange={(e) => setValor(e.target.value)} onBlur={() => setValor(redondo(valor))} /></Campo>
           <Campo rotulo="Prazo"><Prazo valor={prazo} mudar={setPrazo} /></Campo>
-          <p className="previa ui-largo" aria-live="polite">{parcela ? <><span>{prazo}x de</span> <strong>{reais(parcela * 100)}</strong></> : 'Informe o valor para ver a parcela.'}</p>
+          <p className="previa ui-largo" aria-live="polite">{parcela ? <><span>{prazo}x de</span> <strong>{reais(parcela * 100)}</strong></> : 'Informe um valor redondo para ver a parcela.'}</p>
           <Campo rotulo="Entrada" dica={referencia ? `Referência para este valor: ${reais(referencia * 100)}. Confirme antes de usar.` : 'Deixe vazio para mostrar “a confirmar”.'}>
             <input className="ui-entrada" name="entrada" inputMode="decimal" placeholder="A confirmar" defaultValue={paraCampo(proposta?.entradaCentavos)} />
           </Campo>

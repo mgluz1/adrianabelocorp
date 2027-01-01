@@ -15,6 +15,14 @@ export const TABELA = [
   { prazo: 120, porMil: 600 },
 ] as const;
 
+// Valores de plano oferecidos, em reais: só redondos (20.000, 25.000…), nunca 20.500.
+export const PLANO_MINIMO = 5_000;
+export const PLANO_MAXIMO = 100_000;
+export const PLANO_PASSO = 5_000;
+export const planoValido = (valor: number) => valor >= PLANO_MINIMO && valor <= PLANO_MAXIMO && valor % PLANO_PASSO === 0;
+export const arredondarPlano = (valor: number) =>
+  Math.min(PLANO_MAXIMO, Math.max(PLANO_MINIMO, Math.round(valor / PLANO_PASSO) * PLANO_PASSO));
+
 // Entradas informadas nos dois exemplos de 30/12/2026. Não extrapolar.
 const ENTRADAS_DE_REFERENCIA = new Map<number, number>([
   [20_000, 1_000],

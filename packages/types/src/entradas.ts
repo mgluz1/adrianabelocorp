@@ -1,5 +1,6 @@
 // Validação do que chega à API. Fica fora do index para o zod não ir para o navegador.
 import { z } from 'zod';
+import { planoValido } from '@adriana/simulator';
 import { ETAPAS, ORIGENS, PLANO_MAX, PLANO_MIN, PRAZOS, normalizarTelefone } from './index.ts';
 
 export * from './index.ts';
@@ -19,6 +20,7 @@ const telefone = z.string().max(30).transform((v, ctx) => {
 });
 const centavos = z.number().int().min(0).max(100_000_000);
 const valorDoPlano = z.number().int().min(PLANO_MIN, 'O plano começa em R$ 2 mil.').max(PLANO_MAX, 'O plano vai até R$ 100 mil.');
+const valorDaProposta = z.number().int().refine((c) => planoValido(c / 100), 'O valor do plano vai de 5 em 5 mil, de R$ 5 mil a R$ 100 mil.');
 const prazo = z.number().int().refine((n) => PRAZOS.includes(n), 'Prazo inválido.');
 const dia = z.iso.date('Data inválida.');
 const momento = z.iso.datetime({ offset: true, error: 'Data e hora inválidas.' });
@@ -66,7 +68,7 @@ export const EditarTarefa = z.object({ titulo: texto(200).min(1), quando: moment
 
 export const NovaProposta = z.object({
   contatoId: z.uuid(),
-  valorCentavos: valorDoPlano,
+  valorCentavos: valorDaProposta,
   prazo,
   entradaCentavos: centavos.nullable(),
   mensagem: texto(1500),
