@@ -127,8 +127,8 @@ test('CRM', { skip: pular }, async (t) => {
     const id = await novoContato('Valor Quebrado');
     const r = await api('POST', '/proposals', proposta(id, { valorCentavos: 2_050_000 }));
     assert.equal(r.status, 400);
-    assert.match(r.corpo.erro, /5 em 5 mil/);
-    assert.equal((await api('POST', '/proposals', proposta(id, { valorCentavos: 2_500_000 }))).status, 201);
+    assert.match(r.corpo.erro, /mil em mil/);
+    assert.equal((await api('POST', '/proposals', proposta(id, { valorCentavos: 1_900_000 }))).status, 201);
   });
 
   await t.test('robô que preenche o campo invisível não vira lead', async () => {

@@ -11,7 +11,7 @@
 ## Regras
 
 - As parcelas vêm sempre de `packages/simulator`, calculadas na API. A proposta guarda as parcelas do dia.
-- O simulador e a proposta só aceitam valores de 5 em 5 mil, de R$ 5 mil a R$ 100 mil. O cadastro e o contrato aceitam outros valores.
+- O simulador e a proposta só aceitam valores de mil em mil, de R$ 2 mil a R$ 100 mil. O cadastro e o contrato aceitam outros valores.
 - A entrada nunca é calculada. Vazia, aparece como "a confirmar".
 - O percentual de comissão começa vazio e é informado pela Adriana. Fica gravado em cada contrato.
 - Fechar exige contrato; perder exige motivo.

@@ -38,8 +38,8 @@ export function Simulador() {
       return;
     }
     mudarValor(n);
-    if (n < MINIMO || n > MAXIMO) setAvisoValor('A simulação vai de R$ 5 mil a R$ 100 mil.');
-    else if (!planoValido(n)) setAvisoValor(`Os planos vão de 5 em 5 mil. Ajustamos para ${formatarReais(arredondarPlano(n))}.`);
+    if (n < MINIMO || n > MAXIMO) setAvisoValor('A simulação vai de R$ 2 mil a R$ 100 mil.');
+    else if (!planoValido(n)) setAvisoValor(`Os planos vão de mil em mil. Ajustamos para ${formatarReais(arredondarPlano(n))}.`);
   }
 
   async function copiar() {
@@ -73,10 +73,10 @@ export function Simulador() {
               onBlur={terminarDigitacao}
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             />
-            <button type="button" className="sim-passo" aria-label="Diminuir R$ 5.000" disabled={valor <= MINIMO} onClick={() => mudarValor(valor - PASSO)}>
+            <button type="button" className="sim-passo" aria-label="Diminuir R$ 1.000" disabled={valor <= MINIMO} onClick={() => mudarValor(valor - PASSO)}>
               −
             </button>
-            <button type="button" className="sim-passo" aria-label="Aumentar R$ 5.000" disabled={valor >= MAXIMO} onClick={() => mudarValor(valor + PASSO)}>
+            <button type="button" className="sim-passo" aria-label="Aumentar R$ 1.000" disabled={valor >= MAXIMO} onClick={() => mudarValor(valor + PASSO)}>
               +
             </button>
           </div>
@@ -94,7 +94,7 @@ export function Simulador() {
             onChange={(e) => mudarValor(Number(e.target.value))}
           />
           <div className="sim-escala" aria-hidden="true">
-            <span>R$ 5 mil</span>
+            <span>R$ 2 mil</span>
             <span>R$ 50 mil</span>
             <span>R$ 100 mil</span>
           </div>

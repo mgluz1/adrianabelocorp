@@ -12,12 +12,12 @@ export function lerCentavos(texto: FormDataEntryValue | null): number | null {
 }
 export const paraCampo = (centavos: number | null | undefined) => (centavos == null ? '' : (centavos / 100).toLocaleString('pt-BR', { minimumFractionDigits: centavos % 100 ? 2 : 0 }));
 
-/** Ao sair do campo, "20.500" vira "20.000": o plano só existe de 5 em 5 mil. */
+/** Ao sair do campo, "20.500" vira "21.000": o plano só existe de mil em mil. */
 export const redondo = (texto: string) => {
   const v = parseValor(texto);
   return v ? paraCampo(arredondarPlano(v) * 100) : texto;
 };
-export const DICA_PLANO = 'De 5 em 5 mil, de R$ 5 mil a R$ 100 mil.';
+export const DICA_PLANO = 'De mil em mil, de R$ 2 mil a R$ 100 mil.';
 
 /** "5,5" → 550 pontos-base. */
 export function lerPercentual(texto: FormDataEntryValue | null): number | null {

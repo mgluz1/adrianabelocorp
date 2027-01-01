@@ -28,13 +28,13 @@ test('valor zero, negativo ou inválido não gera opções', () => {
   for (const v of [0, -5, Number.NaN, Number.POSITIVE_INFINITY]) assert.deepEqual(simular(v), []);
 });
 
-test('o plano só aceita valores redondos, de 5 em 5 mil', () => {
-  for (const v of [5000, 20000, 25000, 100000]) assert.equal(planoValido(v), true, String(v));
-  for (const v of [0, 2000, 20500, 21000, 20000.5, 105000, Number.NaN]) assert.equal(planoValido(v), false, String(v));
+test('o plano só aceita valores redondos, de mil em mil', () => {
+  for (const v of [2000, 3000, 18000, 19000, 20000, 25000, 100000]) assert.equal(planoValido(v), true, String(v));
+  for (const v of [0, 1000, 2500, 20300, 20500, 20000.5, 101000, Number.NaN]) assert.equal(planoValido(v), false, String(v));
 });
 
 test('valor quebrado vai para o redondo mais próximo, dentro dos limites', () => {
-  const casos = [[20500, 20000], [22499, 20000], [22500, 25000], [24000, 25000], [25000, 25000], [300, 5000], [500000, 100000]];
+  const casos = [[20400, 20000], [20499, 20000], [20500, 21000], [19000, 19000], [300, 2000], [500000, 100000]];
   for (const [de, para] of casos) assert.equal(arredondarPlano(de), para, String(de));
 });
 
